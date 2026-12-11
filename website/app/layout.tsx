@@ -72,7 +72,7 @@ function Rodape() {
             <div className="footer-titulo">Acervo e serviços</div>
             <div className="footer-links">
               <a href="/noticias">Notícias e editais</a>
-              <a href="/escolas/municipais">Escolas municipais do campo</a>
+              <a href="/escolas/campo">Escolas do campo</a>
               <a href="/censo-escolar">Painel do Censo Escolar</a>
               <a href="/biblioteca">Biblioteca digital</a>
               <a href="/legislacao">Legislação</a>

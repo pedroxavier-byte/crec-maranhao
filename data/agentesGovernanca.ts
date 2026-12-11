@@ -72,7 +72,7 @@ export const URES_AGENTES: UreAgentes[] = [
       { nome: "Gláucia dos Reis Moura Fernandes", municipio: "Imperatriz" },
       { nome: "Mikaellen Santos da Silva", municipio: "Imperatriz" },
     ],
-    municipios: ["Amarante do Maranhão", "Buritirana", "Campestre do Maranhão", "Davinópolis", "Estreito", "Governador Edison Lobão", "Imperatriz", "João Lisboa", "Lajeado Novo", "Montes Altos", "Porto Franco", "Ribamar Fiquene", "São João do Paraíso", "Senador La Rocque"],
+    municipios: ["Amarante do Maranhão", "Buritirana", "Campestre do Maranhão", "Davinópolis", "Estreito", "Governador Edison Lobão", "Imperatriz", "João Lisboa", "Lajeado Novo", "Montes Altos", "Porto Franco", "Ribamar Fiquene", "São João do Paraíso", "Senador La Rocque", "Sítio Novo"],
   },
   {
     ure: "Itapecuru-Mirim",

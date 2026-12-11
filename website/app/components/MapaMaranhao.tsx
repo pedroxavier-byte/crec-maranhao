@@ -2,7 +2,7 @@
 import { useMemo, useRef, useState } from 'react';
 import mapa from '../../lib/mapa-ma.json';
 import { URES_AGENTES, FONTE_AGENTES } from '@data/agentesGovernanca';
-import { ESCOLAS as ESC, MUNICIPIOS as MUNS, URE_DE, AGENTES_DE, LISTA_URES, fmt, type Est, type Mun } from '../../lib/territorio';
+import { dadosMunicipio, MUNICIPIOS as MUNS, URE_DE, AGENTES_DE, LISTA_URES, ANO_CENSO, fmt, type Valores, type Mun } from '../../lib/territorio';
 
 
 // Posição dos nomes no mapa (dx, dy, alinhamento) para evitar sobreposição
@@ -19,41 +19,46 @@ const ROTULO: Record<string, [number, number, 'start' | 'end' | 'middle']> = {
   'sao bernardo': [-11, 4, 'end'], 'sao joao do soter': [11, -5, 'start'], 'buriticupu': [-11, 4, 'end'], 'acailandia': [-11, 4, 'end'], 'imperatriz': [-11, 4, 'end'],
 };
 
-type Camada = 'agentes' | 'escolas' | 'matriculas' | 'quilombola' | 'assentamento' | 'indigena';
+type Camada = 'agentes' | 'escolas' | 'matriculas' | 'quilombola' | 'assentamento' | 'indigena' | 'paralisada' | 'multi' | 'semagua';
 const CAMADAS: { id: Camada; rotulo: string }[] = [
   { id: 'agentes', rotulo: 'Municípios com agente' },
-  { id: 'escolas', rotulo: 'Escolas municipais do campo' },
+  { id: 'escolas', rotulo: 'Escolas do campo em atividade' },
   { id: 'matriculas', rotulo: 'Matrículas no campo' },
   { id: 'quilombola', rotulo: 'Escolas em comunidade quilombola' },
   { id: 'assentamento', rotulo: 'Escolas em assentamento' },
   { id: 'indigena', rotulo: 'Escolas em terra indígena' },
+  { id: 'paralisada', rotulo: 'Escolas do campo paralisadas' },
+  { id: 'multi', rotulo: 'Turmas multi ou multietapa' },
+  { id: 'semagua', rotulo: 'Escolas sem abastecimento de água' },
 ];
 
 // Escalas na identidade CRECAF
 const ESCALA_VERDE = ['#eef3e6', '#c9e2b3', '#8cc63f', '#1d974e', '#044a1e'];
 const ESCALA_SOL = ['#fbf3dc', '#fde39a', '#fdab01', '#d97a06', '#87451d'];
 const ESCALA_RIO = ['#eaf4fa', '#b9dcf0', '#5fb1dd', '#0079be', '#004a78'];
+const ESCALA_URUCUM = ['#fbe9e7', '#f6b9b2', '#ea7a6e', '#d02318', '#7f150e'];
 
-function valor(c: Camada, e?: Est) {
-  if (!e) return 0;
-  switch (c) {
-    case 'escolas': return e.e;
-    case 'matriculas': return e.mat;
-    case 'quilombola': return e.dif['3'] || 0;
-    case 'assentamento': return e.dif['1'] || 0;
-    case 'indigena': return e.dif['2'] || 0;
-    default: return 0;
-  }
+const CAMPO: Record<Exclude<Camada, 'agentes'>, string> = {
+  escolas: 'ativa', matriculas: 'QT_MAT_BAS', quilombola: 'dif_quil', assentamento: 'dif_assent', indigena: 'dif_indig',
+  paralisada: 'paralisada', multi: 'MULTI_TURMAS', semagua: 'IN_AGUA_INEXISTENTE',
+};
+function valor(c: Camada, e?: Valores | null) {
+  if (!e || c === 'agentes') return 0;
+  return e[CAMPO[c]] || 0;
 }
 const CORTES: Record<Exclude<Camada, 'agentes'>, number[]> = {
-  escolas: [1, 15, 30, 50, 80],
+  escolas: [1, 15, 30, 50, 90],
   matriculas: [1, 1000, 2500, 5000, 10000],
   quilombola: [1, 3, 8, 15, 30],
   assentamento: [1, 3, 8, 15, 30],
-  indigena: [1, 2, 4, 8, 12],
+  indigena: [1, 2, 4, 8, 15],
+  paralisada: [1, 3, 6, 12, 25],
+  multi: [1, 15, 40, 80, 150],
+  semagua: [1, 2, 4, 8, 15],
 };
 const ESCALA: Record<Exclude<Camada, 'agentes'>, string[]> = {
   escolas: ESCALA_VERDE, matriculas: ESCALA_RIO, quilombola: ESCALA_SOL, assentamento: ESCALA_SOL, indigena: ESCALA_SOL,
+  paralisada: ESCALA_URUCUM, multi: ESCALA_VERDE, semagua: ESCALA_URUCUM,
 };
 function classe(c: Exclude<Camada, 'agentes'>, v: number) {
   const cortes = CORTES[c];
@@ -75,12 +80,13 @@ export default function MapaMaranhao() {
   const noRecorte = (k: string) => !ure || URE_DE[k] === ure;
   const recorte = useMemo(() => MUNS.filter(m => noRecorte(m.chave)), [ure]);
   const resumo = useMemo(() => {
-    let e = 0, mat = 0, ag = 0, mul = 0;
+    let e = 0, mat = 0, ag = 0, peq = 0, par = 0, mul = 0;
     recorte.forEach(m => {
-      const s = ESC[m.chave]; if (s) { e += s.e; mat += s.mat; mul += s.peq; }
+      const s = dadosMunicipio(m.chave);
+      if (s) { e += s.ativa; mat += s.QT_MAT_BAS; peq += s.peq50; par += s.paralisada; mul += s.MULTI_TURMAS; }
       ag += (AGENTES_DE[m.chave] || []).length;
     });
-    return { e, mat, ag, mun: recorte.length, peq: mul };
+    return { e, mat, ag, mun: recorte.length, peq, par, mul };
   }, [recorte]);
 
   function cor(m: Mun) {
@@ -88,12 +94,12 @@ export default function MapaMaranhao() {
       if (AGENTES_DE[m.chave]) return '#1d974e';
       return '#d6e7cf';
     }
-    const i = classe(camada, valor(camada, ESC[m.chave]));
+    const i = classe(camada, valor(camada, dadosMunicipio(m.chave)));
     return i < 0 ? '#f1efe6' : ESCALA[camada][i];
   }
 
   const s = sel ? MUNS.find(m => m.chave === sel) : null;
-  const se = s ? ESC[s.chave] : null;
+  const se = s ? dadosMunicipio(s.chave) : null;
   const sa = s ? AGENTES_DE[s.chave] || [] : [];
 
   function mover(ev: React.MouseEvent, m: Mun) {
@@ -224,19 +230,22 @@ export default function MapaMaranhao() {
                 )) : <p style={{ fontSize: 14, color: 'var(--texto-suave)', padding: '4px 0' }}>Nenhum agente tem este município como referência.</p>}
               </div>
               <div style={{ marginTop: 12 }}>
-                <div className="rotulo">Escolas municipais do campo</div>
+                <div className="rotulo">Escolas do campo (Censo {ANO_CENSO})</div>
                 {se ? (
                   <>
-                    <div className="dado"><span>Escolas</span><strong>{fmt(se.e)}</strong></div>
-                    <div className="dado"><span>Matrículas</span><strong>{fmt(se.mat)}</strong></div>
-                    <div className="dado"><span>Docentes</span><strong>{fmt(se.doc)}</strong></div>
-                    <div className="dado"><span>Em comunidade quilombola</span><strong>{fmt(se.dif['3'] || 0)}</strong></div>
-                    <div className="dado"><span>Em assentamento</span><strong>{fmt(se.dif['1'] || 0)}</strong></div>
-                    <div className="dado"><span>Em terra indígena</span><strong>{fmt(se.dif['2'] || 0)}</strong></div>
-                    <div className="dado"><span>Com até 50 matrículas</span><strong>{fmt(se.peq)}</strong></div>
-                    <a href={`/escolas/municipais`} className="material-link">Ver lista de escolas →</a>
+                    <div className="dado"><span>Em atividade</span><strong>{fmt(se.ativa)}</strong></div>
+                    <div className="dado"><span>Paralisadas</span><strong>{fmt(se.paralisada)}</strong></div>
+                    <div className="dado"><span>Matrículas</span><strong>{fmt(se.QT_MAT_BAS)}</strong></div>
+                    <div className="dado"><span>Docentes</span><strong>{fmt(se.QT_DOC_BAS)}</strong></div>
+                    <div className="dado"><span>Turmas multi ou multietapa</span><strong>{fmt(se.MULTI_TURMAS)}</strong></div>
+                    <div className="dado"><span>Em comunidade quilombola</span><strong>{fmt(se.dif_quil)}</strong></div>
+                    <div className="dado"><span>Em assentamento</span><strong>{fmt(se.dif_assent)}</strong></div>
+                    <div className="dado"><span>Em terra indígena</span><strong>{fmt(se.dif_indig)}</strong></div>
+                    <div className="dado"><span>Sem abastecimento de água</span><strong>{fmt(se.IN_AGUA_INEXISTENTE)}</strong></div>
+                    <div className="dado"><span>Com internet</span><strong>{fmt(se.IN_INTERNET)}</strong></div>
+                    <a href={`/escolas/campo?municipio=${encodeURIComponent(s.nome)}`} className="material-link">Ver as escolas →</a>
                   </>
-                ) : <p style={{ fontSize: 14, color: 'var(--texto-suave)' }}>Sem escolas municipais rurais no Censo 2024.</p>}
+                ) : <p style={{ fontSize: 14, color: 'var(--texto-suave)' }}>Sem escolas do campo no Censo {ANO_CENSO}.</p>}
               </div>
             </>
           ) : (
@@ -248,9 +257,11 @@ export default function MapaMaranhao() {
               </p>
               <div className="dado"><span>Municípios no recorte</span><strong>{resumo.mun}</strong></div>
               <div className="dado"><span>Agentes no recorte</span><strong>{resumo.ag}</strong></div>
-              <div className="dado"><span>Escolas municipais do campo</span><strong>{fmt(resumo.e)}</strong></div>
+              <div className="dado"><span>Escolas do campo em atividade</span><strong>{fmt(resumo.e)}</strong></div>
+              <div className="dado"><span>Escolas paralisadas</span><strong>{fmt(resumo.par)}</strong></div>
               <div className="dado"><span>Matrículas</span><strong>{fmt(resumo.mat)}</strong></div>
               <div className="dado"><span>Escolas com até 50 matrículas</span><strong>{fmt(resumo.peq)}</strong></div>
+              <div className="dado"><span>Turmas multi ou multietapa</span><strong>{fmt(resumo.mul)}</strong></div>
               {ure && (
                 <div style={{ marginTop: 12 }}>
                   <div className="rotulo" style={{ color: 'var(--vermelho-urucum)' }}>Agentes da URE</div>
@@ -265,7 +276,7 @@ export default function MapaMaranhao() {
       </div>
 
       <p style={{ fontSize: 12.5, color: 'var(--texto-suave)', marginTop: 14 }}>
-        Fontes: {FONTE_AGENTES} Escolas: Censo Escolar 2024 (INEP/MEC), rede municipal, localização rural. Cada ponto indica o município de referência informado para o agente.
+        Fontes: {FONTE_AGENTES} Escolas: microdados do Censo Escolar {ANO_CENSO} (INEP/MEC), escolas do campo de todas as redes. Cada ponto indica o município de referência informado para o agente.
       </p>
     </>
   );

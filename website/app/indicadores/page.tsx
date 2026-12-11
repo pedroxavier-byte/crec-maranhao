@@ -19,7 +19,7 @@ export default function IndicadoresPage() {
         rotulo="Indicadores educacionais"
         titulo="Conhecer os territórios."
         destaque="Fortalecer a educação."
-        sub="Diagnóstico da Educação do Campo organizado por território e município, em seis dimensões temáticas. Os números já disponíveis vêm do Censo Escolar; os demais serão integrados a partir do trabalho dos agentes territoriais."
+        sub="Diagnóstico das escolas do campo do Maranhão por território e município, em seis dimensões temáticas, com os microdados do Censo Escolar 2025. O que o Censo não registra virá dos instrumentos aplicados pelos agentes territoriais."
         arte={<ArteLogo />}
       />
 
@@ -47,11 +47,11 @@ export default function IndicadoresPage() {
 
         <section className="secao" style={{ paddingBottom: 0 }}>
           <div className="grade-2">
-            <a href="/escolas/municipais" className="card">
+            <a href="/escolas/campo" className="card">
               <div className="card-body">
                 <div className="rotulo">Base de dados</div>
-                <h3 style={{ fontSize: 20, color: 'var(--verde-mata)', margin: '4px 0 6px' }}>Escolas municipais do campo</h3>
-                <p style={{ fontSize: 14.5, color: 'var(--texto-suave)' }}>Lista completa das escolas da rede municipal em área rural, com busca por nome, município e localização diferenciada.</p>
+                <h3 style={{ fontSize: 20, color: 'var(--verde-mata)', margin: '4px 0 6px' }}>Escolas do campo, escola por escola</h3>
+                <p style={{ fontSize: 14.5, color: 'var(--texto-suave)' }}>Lista das escolas do campo de todas as redes, com busca por nome, município, URE, rede e localização diferenciada.</p>
                 <span className="material-link">Consultar escolas →</span>
               </div>
             </a>

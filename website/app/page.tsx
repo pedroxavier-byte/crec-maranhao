@@ -2,12 +2,11 @@ import { noticiasMock } from '@data/noticias';
 import { TOTAL_AGENTES, URES_AGENTES, MUNICIPIOS_COM_AGENTE } from '@data/agentesGovernanca';
 import { Ornamento, ArteLogo } from './components/Marca';
 import { IconeLivro, IconeAlvo, IconeFolha, IconeDoc, IconePessoas, IconeMapa } from './components/Icones';
-import escolasPorMunicipio from '../lib/escolas-por-municipio.json';
+import { somar, MUNICIPIOS, ANO_CENSO, fmt } from '../lib/territorio';
 
-const est = Object.values(escolasPorMunicipio as Record<string, { e: number; mat: number }>);
-const totalEscolas = est.reduce((s, m) => s + m.e, 0);
-const totalMatriculas = est.reduce((s, m) => s + m.mat, 0);
-const fmt = (n: number) => n.toLocaleString('pt-BR');
+const censo = somar(MUNICIPIOS.map(m => m.chave));
+const totalEscolas = censo.ativa;
+const totalMatriculas = censo.QT_MAT_BAS;
 
 const ultimas = [...noticiasMock].sort((a, b) => b.dataPublicacao.localeCompare(a.dataPublicacao)).slice(0, 3);
 const TIPO_COR: Record<string, string> = { noticia: '#87451d', evento: '#044a1e', edital: '#d02318', comunicado: '#0079be' };
@@ -54,8 +53,8 @@ export default function Home() {
         <div className="numeros-inner">
           <div className="numero"><strong>{TOTAL_AGENTES}</strong><span>agentes de governança territorial em atividade</span></div>
           <div className="numero"><strong>{URES_AGENTES.length}</strong><span>Unidades Regionais de Educação atendidas</span></div>
-          <div className="numero"><strong>{fmt(totalEscolas)}</strong><span>escolas municipais do campo (Censo Escolar 2024)</span></div>
-          <div className="numero"><strong>{fmt(totalMatriculas)}</strong><span>matrículas nessas escolas</span></div>
+          <div className="numero"><strong>{fmt(totalEscolas)}</strong><span>escolas do campo em atividade (Censo Escolar {ANO_CENSO})</span></div>
+          <div className="numero"><strong>{fmt(totalMatriculas)}</strong><span>matrículas nas escolas do campo</span></div>
         </div>
       </section>
 
@@ -174,7 +173,7 @@ export default function Home() {
               <div className="rotulo" style={{ color: '#fecd28' }}>Mapa dos agentes</div>
               <h2 style={{ fontSize: 26, marginTop: 4 }}>{TOTAL_AGENTES} agentes em {MUNICIPIOS_COM_AGENTE.length} municípios de referência</h2>
               <p style={{ marginTop: 8, maxWidth: 620 }}>
-                Veja no mapa interativo onde atuam os Agentes de Governança Territorial e cruze com os dados das escolas municipais do campo de cada município.
+                Veja no mapa interativo onde atuam os Agentes de Governança Territorial e cruze com os dados das escolas do campo de cada município.
               </p>
               <div style={{ display: 'flex', gap: 12, marginTop: 20, flexWrap: 'wrap' }}>
                 <a href="/mapas" className="btn btn-sol">Abrir o mapa →</a>

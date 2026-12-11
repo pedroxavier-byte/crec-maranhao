@@ -10,7 +10,7 @@ export default function MapasPage() {
         rotulo="Mapas interativos"
         titulo="Explore escolas, territórios e"
         destaque="agentes no mapa"
-        sub="Veja onde atuam os Agentes de Governança Territorial e como se distribuem as escolas municipais do campo, quilombolas, de assentamento e indígenas em cada município do Maranhão."
+        sub="Veja onde atuam os Agentes de Governança Territorial e como se distribuem as escolas do campo, quilombolas, de assentamento e indígenas em cada município do Maranhão."
         arte={<ArteLogo />}
       />
       <div className="container" style={{ paddingTop: 28, paddingBottom: 64 }}>

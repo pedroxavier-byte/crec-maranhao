@@ -10,12 +10,12 @@ type Item = { tipo: string; titulo: string; texto: string; href: string; externo
 
 const PAGINAS: Item[] = [
   { tipo: 'Página', titulo: 'Indicadores educacionais', texto: 'Diagnóstico da Educação do Campo por território e município, dados do Censo Escolar.', href: '/indicadores' },
-  { tipo: 'Página', titulo: 'Mapas interativos', texto: 'Mapa dos agentes e das escolas municipais do campo por município.', href: '/mapas' },
+  { tipo: 'Página', titulo: 'Mapas interativos', texto: 'Mapa dos agentes e das escolas do campo por município.', href: '/mapas' },
   { tipo: 'Página', titulo: 'Práticas educativas', texto: 'Pedagogia da Alternância, Inventário da Realidade, Escola da Terra, educação quilombola e indígena.', href: '/praticas' },
   { tipo: 'Página', titulo: 'Produção científica', texto: 'Artigos, pesquisas e livros sobre Educação do Campo.', href: '/producao' },
   { tipo: 'Página', titulo: 'Agentes do Novo Pronacampo', texto: 'Quadro dos Agentes de Governança Territorial por URE e Portal do Agente.', href: '/agentes' },
   { tipo: 'Página', titulo: 'Ações no estado', texto: 'Notícias, Fopec-MA, Comitê Executivo Estadual, Novo PRONACAMPO e legislação.', href: '/acoes' },
-  { tipo: 'Página', titulo: 'Escolas municipais do campo', texto: 'Lista das escolas da rede municipal em área rural, Censo Escolar 2024.', href: '/escolas/municipais' },
+  { tipo: 'Página', titulo: 'Escolas do campo', texto: 'Lista das escolas do campo de todas as redes, Censo Escolar 2025.', href: '/escolas/campo' },
   { tipo: 'Página', titulo: 'Painel do Censo Escolar', texto: 'Painéis estatísticos do INEP.', href: '/censo-escolar' },
   { tipo: 'Página', titulo: 'Fopec-MA', texto: 'Fórum Popular de Educação do Campo do Maranhão.', href: '/fopec' },
   { tipo: 'Página', titulo: 'Comitê Executivo Estadual', texto: 'Comitê de Educação do Campo do Maranhão.', href: '/conec' },

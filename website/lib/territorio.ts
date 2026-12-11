@@ -1,12 +1,40 @@
 import { URES_AGENTES } from '@data/agentesGovernanca';
-import escolasJson from './escolas-por-municipio.json';
+import censo from './censo-campo-2025.json';
 import mapa from './mapa-ma.json';
 
-export type Est = { e: number; mat: number; doc: number; dif: Record<string, number>; inf: number; fund: number; med: number; eja: number; peq: number };
+// Dados por município das escolas do campo (rurais ou em área de localização diferenciada), de todas as redes,
+// calculados dos microdados do Censo Escolar 2025 (INEP).
+export type Indicador = { id: string; dim: string; grupo: string; rotulo: string; tipo: 'esc' | 'soma'; base: string | null };
 export type Mun = { id: string; nome: string; chave: string; d: string; cx: number; cy: number };
+export type Valores = Record<string, number>;
 
-export const ESCOLAS = escolasJson as Record<string, Est>;
+const C = censo as { ano: number; campos: string[]; indicadores: Indicador[]; municipios: Record<string, number[]> };
+export const ANO_CENSO = C.ano;
+export const INDICADORES = C.indicadores;
 export const MUNICIPIOS = (mapa as { municipios: Mun[] }).municipios;
+
+const zero = () => Object.fromEntries(C.campos.map(c => [c, 0])) as Valores;
+
+export function dadosMunicipio(chave: string): Valores | null {
+  const v = C.municipios[chave];
+  if (!v) return null;
+  const o: Valores = {};
+  C.campos.forEach((c, i) => { o[c] = v[i]; });
+  return o;
+}
+
+export function somar(chaves: string[]): Valores {
+  const t = zero();
+  chaves.forEach(k => {
+    const v = C.municipios[k];
+    if (!v) return;
+    C.campos.forEach((c, i) => { t[c] += v[i]; });
+  });
+  return t;
+}
+
+// Denominadores dos percentuais
+export const BASE: Record<string, string> = { esc: 'ativa', mat: 'QT_MAT_BAS', doc: 'QT_DOC_BAS', gest: 'QT_GEST_BAS', tur: 'QT_TUR_BAS' };
 
 export const chave = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/'/g, ' ').replace(/-/g, ' ').trim();
 
@@ -23,15 +51,5 @@ URES_AGENTES.forEach(u => {
 
 export const LISTA_URES = URES_AGENTES.map(u => u.ure).sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
-export function somar(chaves: string[]): Est {
-  const t: Est = { e: 0, mat: 0, doc: 0, dif: { '0': 0, '1': 0, '2': 0, '3': 0, '8': 0 }, inf: 0, fund: 0, med: 0, eja: 0, peq: 0 };
-  chaves.forEach(k => {
-    const s = ESCOLAS[k];
-    if (!s) return;
-    t.e += s.e; t.mat += s.mat; t.doc += s.doc; t.inf += s.inf; t.fund += s.fund; t.med += s.med; t.eja += s.eja; t.peq += s.peq;
-    Object.keys(t.dif).forEach(d => { t.dif[d] += s.dif[d] || 0; });
-  });
-  return t;
-}
-
 export const fmt = (n: number) => n.toLocaleString('pt-BR');
+export const pct = (a: number, b: number) => (b ? Math.round((a / b) * 1000) / 10 : 0);
