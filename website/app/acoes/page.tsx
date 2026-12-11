@@ -1,6 +1,5 @@
 import { noticiasMock } from '@data/noticias';
-import { Cabeca } from '../components/Marca';
-import Paisagem from '../components/Paisagem';
+import { Cabeca, ArteLogo } from '../components/Marca';
 import { IconeMegafone, IconePessoas, IconeFolha, IconeDoc, IconeLivro, IconeMapa } from '../components/Icones';
 
 export const metadata = { title: 'Ações no estado · CREDOC-MA' };
@@ -26,7 +25,7 @@ export default function AcoesPage() {
         titulo="Iniciativas e"
         destaque="articulações"
         sub="Acompanhe o que o Centro de Referência, a SEDUC-MA, o Comitê Executivo Estadual e os movimentos sociais vêm fazendo pela Educação do Campo no Maranhão."
-        arte={<Paisagem recorte />}
+        arte={<ArteLogo />}
       />
       <div className="container">
         <section className="secao" style={{ paddingTop: 44, paddingBottom: 30 }}>

@@ -1,6 +1,5 @@
 import { materiaisMock } from '@data/materiais';
-import { Cabeca, Ornamento } from '../components/Marca';
-import Paisagem from '../components/Paisagem';
+import { Cabeca, Ornamento, ArteLogo } from '../components/Marca';
 
 export const metadata = { title: 'Práticas educativas · CREDOC-MA' };
 
@@ -25,7 +24,7 @@ export default function PraticasPage() {
         titulo="Experiências que nascem"
         destaque="do território"
         sub="Metodologias e experiências de escolas do campo, das águas e das florestas do Maranhão, para inspirar o planejamento e a formação de educadoras e educadores."
-        arte={<Paisagem recorte foco="esquerda" />}
+        arte={<ArteLogo />}
       />
       <div className="container">
         <section className="secao" style={{ paddingTop: 44 }}>

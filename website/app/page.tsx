@@ -1,7 +1,6 @@
 import { noticiasMock } from '@data/noticias';
 import { TOTAL_AGENTES, URES_AGENTES, MUNICIPIOS_COM_AGENTE } from '@data/agentesGovernanca';
-import Paisagem from './components/Paisagem';
-import { Ornamento } from './components/Marca';
+import { Ornamento, ArteLogo } from './components/Marca';
 import { IconeLivro, IconeAlvo, IconeFolha, IconeDoc, IconePessoas, IconeMapa } from './components/Icones';
 import escolasPorMunicipio from '../lib/escolas-por-municipio.json';
 
@@ -47,7 +46,7 @@ export default function Home() {
               <a href="/mapas" className="btn btn-claro">Acessar mapas <span aria-hidden="true">→</span></a>
             </div>
           </div>
-          <div className="hero-arte"><Paisagem /></div>
+          <div className="hero-arte"><ArteLogo grande /></div>
         </div>
       </section>
 

@@ -1,6 +1,5 @@
 import { materiaisMock } from '@data/materiais';
-import { Cabeca } from '../components/Marca';
-import Paisagem from '../components/Paisagem';
+import { Cabeca, ArteLogo } from '../components/Marca';
 import Acervo from './Acervo';
 
 export const metadata = { title: 'Produção científica · CREDOC-MA' };
@@ -17,7 +16,7 @@ export default function ProducaoPage() {
         titulo="Pesquisa a serviço"
         destaque="dos territórios"
         sub="Artigos, pesquisas, livros e documentos sobre Educação do Campo, quilombola, indígena e das águas, com acesso aberto."
-        arte={<Paisagem recorte foco="direita" />}
+        arte={<ArteLogo />}
       />
       <section className="numeros">
         <div className="numeros-inner" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>

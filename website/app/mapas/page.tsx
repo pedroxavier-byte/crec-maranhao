@@ -1,6 +1,5 @@
 import MapaMaranhao from '../components/MapaMaranhao';
-import { Cabeca } from '../components/Marca';
-import Paisagem from '../components/Paisagem';
+import { Cabeca, ArteLogo } from '../components/Marca';
 
 export const metadata = { title: 'Mapas interativos · CREDOC-MA' };
 
@@ -12,7 +11,7 @@ export default function MapasPage() {
         titulo="Explore escolas, territórios e"
         destaque="agentes no mapa"
         sub="Veja onde atuam os Agentes de Governança Territorial e como se distribuem as escolas municipais do campo, quilombolas, de assentamento e indígenas em cada município do Maranhão."
-        arte={<Paisagem recorte foco="direita" />}
+        arte={<ArteLogo />}
       />
       <div className="container" style={{ paddingTop: 28, paddingBottom: 64 }}>
         <MapaMaranhao />

@@ -1,6 +1,5 @@
 import { URES_AGENTES, TOTAL_AGENTES, MUNICIPIOS_COM_AGENTE, FONTE_AGENTES, AGENTE_ESTADUAL } from '@data/agentesGovernanca';
-import { Cabeca, Ornamento } from '../components/Marca';
-import Paisagem from '../components/Paisagem';
+import { Cabeca, Ornamento, ArteLogo } from '../components/Marca';
 import { IconeEscola, IconeMegafone, IconeGrafico } from '../components/Icones';
 
 export const metadata = { title: 'Agentes do Novo Pronacampo · CREDOC-MA' };
@@ -15,7 +14,7 @@ export default function AgentesPage() {
         titulo="Agentes de Governança"
         destaque="Territorial"
         sub="Educação do Campo, das Águas e das Florestas do Maranhão. Os agentes articulam escolas, secretarias municipais e comunidades em cada Unidade Regional de Educação."
-        arte={<Paisagem recorte foco="esquerda" />}
+        arte={<ArteLogo />}
       />
 
       <section className="numeros">

@@ -1,6 +1,5 @@
 import Painel from './Painel';
-import { Cabeca } from '../components/Marca';
-import Paisagem from '../components/Paisagem';
+import { Cabeca, ArteLogo } from '../components/Marca';
 
 export const metadata = { title: 'Indicadores educacionais · CREDOC-MA' };
 
@@ -21,7 +20,7 @@ export default function IndicadoresPage() {
         titulo="Conhecer os territórios."
         destaque="Fortalecer a educação."
         sub="Diagnóstico da Educação do Campo organizado por território e município, em seis dimensões temáticas. Os números já disponíveis vêm do Censo Escolar; os demais serão integrados a partir do trabalho dos agentes territoriais."
-        arte={<Paisagem recorte />}
+        arte={<ArteLogo />}
       />
 
       <div className="container" style={{ paddingTop: 30, paddingBottom: 64 }}>

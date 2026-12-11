@@ -51,3 +51,12 @@ export function Cabeca({ rotulo, titulo, destaque, sub, arte }: { rotulo: string
     </section>
   );
 }
+
+// Logo oficial do CREDOC em painel claro, usada no topo da página inicial e das abas
+export function ArteLogo({ grande = false }: { grande?: boolean }) {
+  return (
+    <div className={`arte-logo ${grande ? 'grande' : ''}`}>
+      <img src="/marca/credoc-logo-g.webp" alt="Logo do CREDOC, Centro de Referência de Educação do Campo, das Águas e das Florestas do Maranhão" />
+    </div>
+  );
+}
