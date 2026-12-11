@@ -44,19 +44,19 @@ function gerarExcel(dados: Pesquisador[]) {
  <Styles>
   <Style ss:ID="cabecalho">
    <Font ss:Bold="1" ss:Color="#FFFFFF"/>
-   <Interior ss:Color="#01579B" ss:Pattern="Solid"/>
+   <Interior ss:Color="#00609a" ss:Pattern="Solid"/>
   </Style>
   <Style ss:ID="aprovado">
-   <Interior ss:Color="#E8F5E9" ss:Pattern="Solid"/>
+   <Interior ss:Color="#e4ece5" ss:Pattern="Solid"/>
   </Style>
   <Style ss:ID="pendente">
-   <Interior ss:Color="#FFF8E1" ss:Pattern="Solid"/>
+   <Interior ss:Color="#fff7d6" ss:Pattern="Solid"/>
   </Style>
   <Style ss:ID="rejeitado">
-   <Interior ss:Color="#FFEBEE" ss:Pattern="Solid"/>
+   <Interior ss:Color="#fbe4e2" ss:Pattern="Solid"/>
   </Style>
  </Styles>
- <Worksheet ss:Name="Pesquisadores CREC-MA">
+ <Worksheet ss:Name="Pesquisadores CREDOC-MA">
   <Table>
    <Column ss:Width="180"/>
    <Column ss:Width="200"/>
@@ -139,9 +139,9 @@ export default function AdminPesquisadoresPage() {
   if (!logado) {
     return (
       <>
-        <div style={{ background: '#01579B', padding: '40px 24px', textAlign: 'center', color: 'white' }}>
+        <div style={{ background: '#00609a', padding: '40px 24px', textAlign: 'center', color: 'white' }}>
           <h1 style={{ fontSize: 24, fontWeight: 900 }}>🛡️ Administração — Pesquisadores</h1>
-          <p style={{ opacity: 0.85, fontSize: 14, marginTop: 8 }}>CREC-MA — Acesso restrito</p>
+          <p style={{ opacity: 0.85, fontSize: 14, marginTop: 8 }}>CREDOC-MA — Acesso restrito</p>
         </div>
         <div className="content-area" style={{ maxWidth: 400 }}>
           <div className="card" style={{ padding: 32 }}>
@@ -154,13 +154,13 @@ export default function AdminPesquisadoresPage() {
                 <label style={labelStyle}>Senha</label>
                 <input style={inputStyle} type="password" required value={senha} onChange={e => setSenha(e.target.value)} />
               </div>
-              {erro && <div style={{ color: '#C62828', fontSize: 13, marginBottom: 12 }}>⚠️ {erro}</div>}
-              <button type="submit" style={{ width: '100%', background: '#01579B', color: 'white', border: 'none', borderRadius: 10, padding: 14, fontSize: 15, fontWeight: 800, cursor: 'pointer' }}>
+              {erro && <div style={{ color: '#d02318', fontSize: 13, marginBottom: 12 }}>⚠️ {erro}</div>}
+              <button type="submit" style={{ width: '100%', background: '#00609a', color: 'white', border: 'none', borderRadius: 10, padding: 14, fontSize: 15, fontWeight: 800, cursor: 'pointer' }}>
                 🔐 Entrar
               </button>
             </form>
             <div style={{ textAlign: 'center', marginTop: 16 }}>
-              <a href="/agentes/admin" style={{ fontSize: 13, color: '#757575' }}>← Ir para Admin dos Agentes</a>
+              <a href="/agentes/admin" style={{ fontSize: 13, color: '#4d5b52' }}>← Ir para Admin dos Agentes</a>
             </div>
           </div>
         </div>
@@ -171,22 +171,22 @@ export default function AdminPesquisadoresPage() {
   return (
     <>
       {/* CABEÇALHO */}
-      <div style={{ background: '#01579B', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+      <div style={{ background: '#00609a', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
         <div>
-          <div style={{ color: 'rgba(255,255,255,0.75)', fontSize: 12 }}>Painel Administrativo — CREC-MA</div>
+          <div style={{ color: 'rgba(255,255,255,0.75)', fontSize: 12 }}>Painel Administrativo — CREDOC-MA</div>
           <div style={{ color: 'white', fontSize: 18, fontWeight: 900 }}>🔬 Gestão de Pesquisadores</div>
         </div>
         <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
           <button
             onClick={() => gerarExcel(lista)}
-            style={{ background: '#1B5E20', color: 'white', border: 'none', borderRadius: 8, padding: '10px 18px', cursor: 'pointer', fontWeight: 800, fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}
+            style={{ background: '#044a1e', color: 'white', border: 'none', borderRadius: 8, padding: '10px 18px', cursor: 'pointer', fontWeight: 800, fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}
           >
             📊 Baixar Excel ({lista.length})
           </button>
           <button
             onClick={() => gerarExcel(aprovados)}
             disabled={aprovados.length === 0}
-            style={{ background: aprovados.length ? '#2E7D32' : '#9E9E9E', color: 'white', border: 'none', borderRadius: 8, padding: '10px 18px', cursor: aprovados.length ? 'pointer' : 'not-allowed', fontWeight: 700, fontSize: 13 }}
+            style={{ background: aprovados.length ? '#12723a' : '#7b877f', color: 'white', border: 'none', borderRadius: 8, padding: '10px 18px', cursor: aprovados.length ? 'pointer' : 'not-allowed', fontWeight: 700, fontSize: 13 }}
           >
             ✅ Só Aprovados ({aprovados.length})
           </button>
@@ -198,22 +198,22 @@ export default function AdminPesquisadoresPage() {
       </div>
 
       {/* ESTATÍSTICAS */}
-      <div style={{ background: '#E3F2FD', padding: '16px 32px', display: 'flex', gap: 32, flexWrap: 'wrap' }}>
+      <div style={{ background: '#e2f0f9', padding: '16px 32px', display: 'flex', gap: 32, flexWrap: 'wrap' }}>
         {[
-          { num: pendentes.length, label: 'Aguardando aprovação', cor: '#E65100' },
-          { num: aprovados.length, label: 'Pesquisadores aprovados', cor: '#1B5E20' },
-          { num: rejeitados.length, label: 'Rejeitados', cor: '#C62828' },
-          { num: lista.length, label: 'Total cadastrado', cor: '#01579B' },
+          { num: pendentes.length, label: 'Aguardando aprovação', cor: '#87451d' },
+          { num: aprovados.length, label: 'Pesquisadores aprovados', cor: '#044a1e' },
+          { num: rejeitados.length, label: 'Rejeitados', cor: '#d02318' },
+          { num: lista.length, label: 'Total cadastrado', cor: '#00609a' },
         ].map((s, i) => (
           <div key={i}>
             <div style={{ fontSize: 28, fontWeight: 900, color: s.cor }}>{s.num}</div>
-            <div style={{ fontSize: 12, color: '#616161', fontWeight: 600 }}>{s.label}</div>
+            <div style={{ fontSize: 12, color: '#4d5b52', fontWeight: 600 }}>{s.label}</div>
           </div>
         ))}
       </div>
 
       {/* ABAS */}
-      <div style={{ background: 'white', borderBottom: '2px solid #E0E0E0', display: 'flex', padding: '0 24px', flexWrap: 'wrap' }}>
+      <div style={{ background: 'white', borderBottom: '2px solid #dfe5dc', display: 'flex', padding: '0 24px', flexWrap: 'wrap' }}>
         {([
           { id: 'pendentes', label: `⏳ Pendentes (${pendentes.length})` },
           { id: 'aprovados', label: `✅ Aprovados (${aprovados.length})` },
@@ -221,12 +221,12 @@ export default function AdminPesquisadoresPage() {
           { id: 'todos', label: `📋 Todos (${lista.length})` },
         ] as const).map(a => (
           <button key={a.id} onClick={() => setAba(a.id)}
-            style={{ padding: '14px 16px', border: 'none', background: 'none', fontWeight: 700, fontSize: 13, cursor: 'pointer', borderBottom: aba === a.id ? '3px solid #01579B' : '3px solid transparent', color: aba === a.id ? '#01579B' : '#757575' }}>
+            style={{ padding: '14px 16px', border: 'none', background: 'none', fontWeight: 700, fontSize: 13, cursor: 'pointer', borderBottom: aba === a.id ? '3px solid #00609a' : '3px solid transparent', color: aba === a.id ? '#00609a' : '#4d5b52' }}>
             {a.label}
           </button>
         ))}
         <div style={{ flex: 1 }} />
-        <button onClick={carregar} style={{ padding: '0 16px', border: 'none', background: 'none', fontSize: 13, color: '#757575', cursor: 'pointer' }}>
+        <button onClick={carregar} style={{ padding: '0 16px', border: 'none', background: 'none', fontSize: 13, color: '#4d5b52', cursor: 'pointer' }}>
           🔄 Atualizar
         </button>
       </div>
@@ -242,14 +242,14 @@ export default function AdminPesquisadoresPage() {
         )}
 
         {!loading && visiveis.map(p => {
-          const borderCor = p.status === 'pendente' ? '#E65100' : p.status === 'aprovado' ? '#1B5E20' : '#C62828';
+          const borderCor = p.status === 'pendente' ? '#87451d' : p.status === 'aprovado' ? '#044a1e' : '#d02318';
           return (
             <div key={p.id} className="card" style={{ marginBottom: 16, borderLeft: `4px solid ${borderCor}` }}>
               <div className="card-body">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
                   <div style={{ flex: 1, minWidth: 250 }}>
                     <div style={{ fontSize: 17, fontWeight: 800, marginBottom: 4 }}>{p.nome}</div>
-                    <div style={{ fontSize: 13, color: '#01579B', fontWeight: 600, marginBottom: 6 }}>🏛️ {p.instituicao}</div>
+                    <div style={{ fontSize: 13, color: '#00609a', fontWeight: 600, marginBottom: 6 }}>🏛️ {p.instituicao}</div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '4px 24px', fontSize: 13, color: 'var(--texto-claro)' }}>
                       <span>📧 {p.email}</span>
                       <span>📱 {p.telefone}</span>
@@ -257,7 +257,7 @@ export default function AdminPesquisadoresPage() {
                       <span>📍 {p.endereco}</span>
                       {p.lattes && (
                         <span>
-                          🎓 <a href={p.lattes} target="_blank" rel="noopener noreferrer" style={{ color: '#01579B', fontWeight: 600 }}>Ver Lattes</a>
+                          🎓 <a href={p.lattes} target="_blank" rel="noopener noreferrer" style={{ color: '#00609a', fontWeight: 600 }}>Ver Lattes</a>
                         </span>
                       )}
                       <span>📅 {new Date(p.created_at).toLocaleDateString('pt-BR')}</span>
@@ -266,8 +266,8 @@ export default function AdminPesquisadoresPage() {
                       <span style={{
                         display: 'inline-block',
                         padding: '3px 10px', borderRadius: 20, fontSize: 12, fontWeight: 700,
-                        background: p.status === 'aprovado' ? '#E8F5E9' : p.status === 'rejeitado' ? '#FFEBEE' : '#FFF8E1',
-                        color: p.status === 'aprovado' ? '#1B5E20' : p.status === 'rejeitado' ? '#C62828' : '#E65100',
+                        background: p.status === 'aprovado' ? '#e4ece5' : p.status === 'rejeitado' ? '#fbe4e2' : '#fff7d6',
+                        color: p.status === 'aprovado' ? '#044a1e' : p.status === 'rejeitado' ? '#d02318' : '#87451d',
                       }}>
                         {p.status === 'aprovado' ? '✅ Aprovado' : p.status === 'rejeitado' ? '❌ Rejeitado' : '⏳ Pendente'}
                       </span>
@@ -277,18 +277,18 @@ export default function AdminPesquisadoresPage() {
                   {p.status === 'pendente' && (
                     <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
                       <button onClick={() => atualizarStatus(p.id, 'aprovado')}
-                        style={{ background: '#1B5E20', color: 'white', border: 'none', borderRadius: 8, padding: '10px 20px', cursor: 'pointer', fontWeight: 800, fontSize: 14 }}>
+                        style={{ background: '#044a1e', color: 'white', border: 'none', borderRadius: 8, padding: '10px 20px', cursor: 'pointer', fontWeight: 800, fontSize: 14 }}>
                         ✅ Aprovar
                       </button>
                       <button onClick={() => atualizarStatus(p.id, 'rejeitado')}
-                        style={{ background: '#C62828', color: 'white', border: 'none', borderRadius: 8, padding: '10px 20px', cursor: 'pointer', fontWeight: 800, fontSize: 14 }}>
+                        style={{ background: '#d02318', color: 'white', border: 'none', borderRadius: 8, padding: '10px 20px', cursor: 'pointer', fontWeight: 800, fontSize: 14 }}>
                         ❌ Rejeitar
                       </button>
                     </div>
                   )}
                   {p.status !== 'pendente' && (
                     <button onClick={() => atualizarStatus(p.id, p.status === 'aprovado' ? 'rejeitado' : 'aprovado')}
-                      style={{ background: '#F5F5F5', color: '#424242', border: '1px solid #E0E0E0', borderRadius: 8, padding: '8px 14px', cursor: 'pointer', fontSize: 12, fontWeight: 700 }}>
+                      style={{ background: '#faf7ee', color: '#2f3a33', border: '1px solid #dfe5dc', borderRadius: 8, padding: '8px 14px', cursor: 'pointer', fontSize: 12, fontWeight: 700 }}>
                       🔄 Reverter
                     </button>
                   )}
@@ -302,5 +302,5 @@ export default function AdminPesquisadoresPage() {
   );
 }
 
-const labelStyle: React.CSSProperties = { display: 'block', fontSize: 13, fontWeight: 700, color: '#424242', marginBottom: 6 };
-const inputStyle: React.CSSProperties = { width: '100%', border: '1px solid #E0E0E0', borderRadius: 8, padding: '10px 12px', fontSize: 14, outline: 'none', boxSizing: 'border-box' };
+const labelStyle: React.CSSProperties = { display: 'block', fontSize: 13, fontWeight: 700, color: '#2f3a33', marginBottom: 6 };
+const inputStyle: React.CSSProperties = { width: '100%', border: '1px solid #dfe5dc', borderRadius: 8, padding: '10px 12px', fontSize: 14, outline: 'none', boxSizing: 'border-box' };

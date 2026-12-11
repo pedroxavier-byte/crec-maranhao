@@ -1,184 +1,190 @@
-import { escolasMock } from '@data/escolas';
 import { noticiasMock } from '@data/noticias';
-import { materiaisMock as materiais } from '@data/materiais';
+import { TOTAL_AGENTES, URES_AGENTES, MUNICIPIOS_COM_AGENTE } from '@data/agentesGovernanca';
+import Paisagem from './components/Paisagem';
+import { Ornamento } from './components/Marca';
+import { IconeLivro, IconeAlvo, IconeFolha, IconeDoc, IconePessoas, IconeMapa } from './components/Icones';
+import escolasPorMunicipio from '../lib/escolas-por-municipio.json';
 
-const totalAlunos = escolasMock.reduce((s, e) => s + e.totalAlunos, 0);
-const destaques = noticiasMock.filter(n => n.destaque).slice(0, 3);
-const TIPO_COR: Record<string, string> = { noticia: '#E65100', evento: '#1B5E20', edital: '#6A1B9A', comunicado: '#01579B' };
+const est = Object.values(escolasPorMunicipio as Record<string, { e: number; mat: number }>);
+const totalEscolas = est.reduce((s, m) => s + m.e, 0);
+const totalMatriculas = est.reduce((s, m) => s + m.mat, 0);
+const fmt = (n: number) => n.toLocaleString('pt-BR');
 
+const ultimas = [...noticiasMock].sort((a, b) => b.dataPublicacao.localeCompare(a.dataPublicacao)).slice(0, 3);
+const TIPO_COR: Record<string, string> = { noticia: '#87451d', evento: '#044a1e', edital: '#d02318', comunicado: '#0079be' };
 function formatDate(d: string) {
-  return new Date(d).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+  return new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
 }
+
+const MARCOS = [
+  { data: 'Jul 2025', texto: 'Portaria MEC nº 538 institui a Política Nacional de Educação do Campo, das Águas e das Florestas', cor: '#1d974e' },
+  { data: 'Ago 2026', texto: 'Edital nº 001/2026 seleciona os Agentes de Governança Territorial', cor: '#fdab01' },
+  { data: 'Set 2026', texto: 'Relação dos agentes por Unidade Regional de Educação', cor: '#fdab01' },
+  { data: 'Nov 2026', texto: 'Lançamento do Centro de Referência na UFMA, Campus Bacabal', cor: '#d02318' },
+  { data: 'Dez 2026', texto: `Ofício nº 31/2026 da SEDUC-MA completa o quadro de ${TOTAL_AGENTES} agentes`, cor: '#0079be' },
+];
+
+const ABAS_CARDS = [
+  { href: '/praticas', titulo: 'Práticas educativas', texto: 'Conheça experiências e metodologias', icone: <IconeFolha />, fundo: '#e4ece5' },
+  { href: '/producao', titulo: 'Produção científica', texto: 'Acesse estudos e pesquisas', icone: <IconeDoc />, fundo: '#f3ecd8' },
+  { href: '/agentes', titulo: 'Agentes do Novo Pronacampo', texto: 'Conheça os agentes e suas ações', icone: <IconePessoas />, fundo: '#e2f0f9' },
+  { href: '/acoes', titulo: 'Ações no estado', texto: 'Acompanhe iniciativas e articulações', icone: <IconeMapa />, fundo: '#fff3cf' },
+];
 
 export default function Home() {
   return (
     <>
-      {/* HERO */}
       <section className="hero">
         <div className="hero-inner">
           <div>
-            <h1 className="hero-titulo">Centro de Referência de Educação do Campo, das Águas e das Florestas do Maranhão</h1>
+            <span className="hero-rotulo">Educação do Campo, das Águas e das Florestas</span>
+            <h1 className="hero-titulo">Territorializar a educação: <em>monitorar e avaliar</em></h1>
             <p className="hero-sub">
-              Fortalecemos a educação do campo, quilombola, indígena, ribeirinha e extrativista no Maranhão.
-              Acesse escolas, biblioteca, notícias e políticas públicas de Educação do Campo.
+              Indicadores, mapas, práticas e pesquisas sobre as escolas do campo, quilombolas, indígenas e das águas do Maranhão, reunidos em um só lugar.
             </p>
             <div className="hero-btns">
-              <a href="/escolas" className="btn btn-verde" style={{ background: 'rgba(255,255,255,0.15)', border: '2px solid rgba(255,255,255,0.4)' }}>Explorar Escolas</a>
-              <a href="/biblioteca" className="btn btn-outline">Ver Biblioteca</a>
-            </div>
-            <div className="hero-slogan">
-              "Política Nacional de Educação do Campo, das Águas e das Florestas"
+              <a href="/indicadores" className="btn btn-verde">Explorar indicadores <span aria-hidden="true">→</span></a>
+              <a href="/mapas" className="btn btn-claro">Acessar mapas <span aria-hidden="true">→</span></a>
             </div>
           </div>
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <div className="hero-emblema"><img src="/logo.png" alt="CREC-MA" style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '50%' }} /></div>
-          </div>
+          <div className="hero-arte"><Paisagem /></div>
+        </div>
+      </section>
+
+      <section className="numeros" aria-label="Números do Centro de Referência">
+        <div className="numeros-inner">
+          <div className="numero"><strong>{TOTAL_AGENTES}</strong><span>agentes de governança territorial em atividade</span></div>
+          <div className="numero"><strong>{URES_AGENTES.length}</strong><span>Unidades Regionais de Educação atendidas</span></div>
+          <div className="numero"><strong>{fmt(totalEscolas)}</strong><span>escolas municipais do campo (Censo Escolar 2024)</span></div>
+          <div className="numero"><strong>{fmt(totalMatriculas)}</strong><span>matrículas nessas escolas</span></div>
         </div>
       </section>
 
       <div className="container">
-
-        {/* ESTATÍSTICAS */}
-        <div className="stats-grid" style={{ marginTop: 40 }}>
-          {[
-            { num: escolasMock.length, label: 'Escolas Cadastradas', icone: '🏫' },
-            { num: totalAlunos.toLocaleString('pt-BR'), label: 'Alunos Atendidos', icone: '👩‍🎓' },
-            { num: materiais.length, label: 'Materiais na Biblioteca', icone: '📚' },
-            { num: 217, label: 'Municípios do Maranhão', icone: '🗺️' },
-          ].map((s, i) => (
-            <div key={i} className="stat-card">
-              <div style={{ fontSize: 32, marginBottom: 8 }}>{s.icone}</div>
-              <div className="stat-numero">{s.num}</div>
-              <div className="stat-label">{s.label}</div>
+        <section className="secao" style={{ paddingBottom: 24 }}>
+          <div className="duplo">
+            <div className="bloco bloco-verde">
+              <div className="bloco-icone"><IconeLivro /></div>
+              <div>
+                <h2>O que é o Centro de Referência</h2>
+                <p>
+                  O CREDOC-MA é o Centro de Referência de Educação do Campo, das Águas e das Florestas do Maranhão, sediado na UFMA, Campus Bacabal, no âmbito do Novo PRONACAMPO. Acompanha a formação dos Agentes de Governança Territorial e articula universidade, redes de ensino e movimentos sociais em torno das escolas do campo.
+                </p>
+              </div>
             </div>
-          ))}
-        </div>
+            <div className="bloco bloco-palha">
+              <div className="bloco-icone"><IconeAlvo /></div>
+              <div>
+                <h2>Objetivo do site</h2>
+                <p>
+                  Reunir indicadores, mapas, práticas educativas e produção científica para apoiar o conhecimento dos territórios e o monitoramento da política de Educação do Campo no estado.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
-        {/* DESTAQUES */}
-        <section className="secao">
+        <section className="secao" style={{ paddingTop: 24, paddingBottom: 24 }}>
           <div className="secao-header">
             <div>
-              <h2 className="secao-titulo">Destaques</h2>
-              <p className="secao-sub">Notícias e eventos recentes do CREC-MA</p>
+              <div className="rotulo">Navegue</div>
+              <h2 className="secao-titulo">Explore as abas do site</h2>
+              <p className="secao-sub">Acesse os principais conteúdos e conheça as possibilidades da iniciativa.</p>
+            </div>
+          </div>
+          <div className="abas-grid">
+            {ABAS_CARDS.map(a => (
+              <a key={a.href} href={a.href} className="aba-card">
+                <div className="aba-icone" style={{ background: a.fundo }}>{a.icone}</div>
+                <div>
+                  <h3>{a.titulo}</h3>
+                  <p>{a.texto}</p>
+                </div>
+                <span className="aba-seta" aria-hidden="true">→</span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section className="secao" style={{ paddingTop: 40, paddingBottom: 24 }}>
+          <div style={{ display: 'grid', gap: 20 }}>
+            <div className="card"><div className="card-body">
+              <div className="rotulo">Marcos</div>
+              <h2 className="secao-titulo" style={{ fontSize: 22 }}>Linha do tempo da Educação do Campo no estado</h2>
+              <p className="secao-sub" style={{ marginBottom: 18 }}>Marcos, políticas e iniciativas relacionadas à educação nos territórios.</p>
+              <div className="linha-tempo">
+                {MARCOS.map(m => (
+                  <div key={m.data} className="marco">
+                    <div className="marco-ponto" style={{ borderColor: m.cor }} />
+                    <div className="marco-data">{m.data}</div>
+                    <div className="marco-texto">{m.texto}</div>
+                  </div>
+                ))}
+              </div>
+            </div></div>
+            <div className="card"><div className="card-body" style={{ display: 'flex', gap: 28, alignItems: 'center', flexWrap: 'wrap' }}>
+              <div style={{ minWidth: 260 }}>
+                <div className="rotulo">Gestão</div>
+                <h2 className="secao-titulo" style={{ fontSize: 22 }}>Organização do Centro</h2>
+                <p className="secao-sub" style={{ marginBottom: 0 }}>Conheça a estrutura e os espaços de participação.</p>
+              </div>
+              <div className="org" style={{ flex: 1, minWidth: 280 }}>
+                <div className="org-caixa" style={{ background: '#044a1e', color: '#fff' }}>Coordenação executiva</div>
+                <div className="org-liga" />
+                <div className="org-caixa" style={{ background: '#e2f0f9', color: '#00609a' }}>Coordenação ampliada</div>
+                <div className="org-liga" />
+                <div className="org-caixa" style={{ background: '#f3ecd8', color: '#87451d' }}>Colegiado de base</div>
+              </div>
+            </div></div>
+          </div>
+        </section>
+
+        <div style={{ marginTop: 44 }}><Ornamento largura={140} /></div>
+
+        <section className="secao" style={{ paddingTop: 40 }}>
+          <div className="secao-header">
+            <div>
+              <div className="rotulo">Acontece</div>
+              <h2 className="secao-titulo">Notícias e editais</h2>
+              <p className="secao-sub">Últimas publicações do Centro de Referência e parceiros.</p>
             </div>
             <a href="/noticias" className="ver-mais">Ver todas →</a>
           </div>
           <div className="grade-3">
-            {destaques.map(n => (
+            {ultimas.map(n => (
               <a key={n.id} href={`/noticias/${n.id}`} className={`card noticia-card ${n.destaque ? 'noticia-destaque' : ''}`}>
                 <div className="card-body">
                   <div className="noticia-tipo">
-                    <span className="badge" style={{ background: TIPO_COR[n.tipo] + '20', color: TIPO_COR[n.tipo] }}>
+                    <span className="badge" style={{ background: TIPO_COR[n.tipo] + '1a', color: TIPO_COR[n.tipo] }}>
                       {n.tipo.charAt(0).toUpperCase() + n.tipo.slice(1)}
                     </span>
                     {n.entidade && <span className="noticia-entidade" style={{ marginLeft: 6 }}>{n.entidade}</span>}
                   </div>
                   <div className="noticia-titulo">{n.titulo}</div>
                   <div className="noticia-resumo">{n.resumo}</div>
-                  <div className="noticia-meta">
-                    <span>📅 {formatDate(n.dataPublicacao)}</span>
-                  </div>
+                  <div className="noticia-meta"><span>{formatDate(n.dataPublicacao)}</span></div>
                 </div>
               </a>
             ))}
           </div>
         </section>
 
-        {/* ESCOLAS */}
-        <section className="secao" style={{ paddingTop: 0 }}>
-          <div className="secao-header">
-            <div>
-              <h2 className="secao-titulo">Escolas do Campo no Maranhão</h2>
-              <p className="secao-sub">{escolasMock.length} escolas quilombolas, indígenas, CEFFA e do campo cadastradas</p>
-            </div>
-            <a href="/escolas" className="ver-mais">Ver todas →</a>
-          </div>
-          <div className="grade-3">
-            {[
-              { zona: 'quilombola', emoji: '⭐', cor: '#4A148C', label: 'Quilombolas', num: escolasMock.filter(e => e.zona === 'quilombola').length },
-              { zona: 'indigena', emoji: '🪶', cor: '#BF360C', label: 'Indígenas', num: escolasMock.filter(e => e.zona === 'indigena').length },
-              { zona: 'ceffa', emoji: '🌱', cor: '#F57F17', label: 'CEFFA / CFR', num: escolasMock.filter(e => e.zona === 'ceffa').length },
-              { zona: 'assentamento', emoji: '🏡', cor: '#E65100', label: 'Assentamentos', num: escolasMock.filter(e => e.zona === 'assentamento').length },
-              { zona: 'ribeirinha', emoji: '🌊', cor: '#01579B', label: 'Ribeirinhas', num: escolasMock.filter(e => e.zona === 'ribeirinha').length },
-              { zona: 'rural', emoji: '🚜', cor: '#2E7D32', label: 'Rurais', num: escolasMock.filter(e => e.zona === 'rural').length },
-            ].map(z => (
-              <a key={z.zona} href={`/escolas?zona=${z.zona}`} className="card" style={{ borderTop: `4px solid ${z.cor}` }}>
-                <div className="card-body" style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                  <div style={{ width: 52, height: 52, borderRadius: '50%', background: z.cor + '15', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, flexShrink: 0 }}>
-                    {z.emoji}
-                  </div>
-                  <div>
-                    <div style={{ fontSize: 28, fontWeight: 900, color: z.cor }}>{z.num}</div>
-                    <div style={{ fontSize: 14, color: 'var(--texto-claro)', fontWeight: 600 }}>Escolas {z.label}</div>
-                  </div>
-                </div>
-              </a>
-            ))}
-          </div>
-        </section>
-
-        {/* FOPEC BANNER */}
-        <section style={{ paddingBottom: 60 }}>
+        <section style={{ paddingBottom: 64 }}>
           <div className="fopec-banner">
             <div>
-              <h2>🌿 FOPEC-MA</h2>
-              <p style={{ marginTop: 8 }}>
-                <strong style={{ color: 'rgba(255,255,255,0.95)' }}>Fórum Popular de Educação do Campo do Maranhão</strong> — articulação estadual autônoma
-                da sociedade civil que reúne movimentos sociais, sindicatos, universidades e organizações populares
-                em defesa do direito à Educação do Campo no Maranhão.
+              <div className="rotulo" style={{ color: '#fecd28' }}>Mapa dos agentes</div>
+              <h2 style={{ fontSize: 26, marginTop: 4 }}>{TOTAL_AGENTES} agentes em {MUNICIPIOS_COM_AGENTE.length} municípios de referência</h2>
+              <p style={{ marginTop: 8, maxWidth: 620 }}>
+                Veja no mapa interativo onde atuam os Agentes de Governança Territorial e cruze com os dados das escolas municipais do campo de cada município.
               </p>
-              <p style={{ marginTop: 12, color: 'rgba(255,255,255,0.75)', fontSize: 14 }}>
-                MST · MIQCB · FETAEMA · CPT · MOQUIBOM · UFMA · UEMA · IFMA · e outros
-              </p>
-              <a href="/fopec" className="btn btn-outline" style={{ marginTop: 20, display: 'inline-block' }}>
-                Conheça o FOPEC-MA →
-              </a>
-            </div>
-            <div className="fopec-emblema">🌿</div>
-          </div>
-        </section>
-
-        {/* BIBLIOTECA */}
-        <section className="secao" style={{ paddingTop: 0 }}>
-          <div className="secao-header">
-            <div>
-              <h2 className="secao-titulo">Biblioteca Digital</h2>
-              <p className="secao-sub">{materiais.length} obras, artigos, cartilhas e pesquisas sobre Educação do Campo</p>
-            </div>
-            <a href="/biblioteca" className="ver-mais">Ver biblioteca →</a>
-          </div>
-          <div className="grade-3">
-            {materiais.slice(0, 6).map(m => (
-              <div key={m.id} className="card">
-                <div className="card-body">
-                  <span className="badge badge-verde material-tipo">{m.tipo.replace('_', ' ')}</span>
-                  <div className="material-titulo">{m.titulo}</div>
-                  <div className="material-autor">{m.autor} · {m.ano}</div>
-                  {m.url && (
-                    <a href={m.url} target="_blank" className="material-link">Acessar →</a>
-                  )}
-                </div>
+              <div style={{ display: 'flex', gap: 12, marginTop: 20, flexWrap: 'wrap' }}>
+                <a href="/mapas" className="btn btn-sol">Abrir o mapa →</a>
+                <a href="/agentes" className="btn btn-outline">Quadro dos agentes</a>
               </div>
-            ))}
-          </div>
-        </section>
-
-        {/* APP DOWNLOAD */}
-        <section style={{ paddingBottom: 60 }}>
-          <div style={{ background: 'linear-gradient(135deg, #E8F5E9, #C8E6C9)', borderRadius: 'var(--raio)', padding: '40px', textAlign: 'center', border: '1px solid var(--verde-borda)' }}>
-            <div style={{ fontSize: 48, marginBottom: 16 }}>📱</div>
-            <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--verde)', marginBottom: 8 }}>Baixe o Aplicativo CREC-MA</h2>
-            <p style={{ fontSize: 16, color: 'var(--texto-claro)', maxWidth: 500, margin: '0 auto 24px' }}>
-              Acesse todas as funcionalidades do CREC-MA no seu celular. Disponível em breve na Google Play Store.
-            </p>
-            <div style={{ display: 'flex', justifyContent: 'center', gap: 16, flexWrap: 'wrap' }}>
-              <a href="https://play.google.com/store" target="_blank" className="btn btn-verde" style={{ background: 'var(--verde)' }}>
-                📲 Google Play (Em breve)
-              </a>
             </div>
+            <img src="/marca/credoc-emblema.webp" alt="" style={{ width: 200, background: 'rgba(255,255,255,0.95)', borderRadius: 24, padding: 14 }} className="fopec-emblema-img" />
           </div>
         </section>
-
       </div>
     </>
   );

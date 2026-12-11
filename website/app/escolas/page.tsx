@@ -1,7 +1,7 @@
 import { escolasMock } from '@data/escolas';
 
 const ZONA_LABEL: Record<string, string> = { rural: 'Escola do Campo', quilombola: 'Quilombola', assentamento: 'Assentamento', ribeirinha: 'Ribeirinha', indigena: 'Indígena', ceffa: 'CEFFA/CFR' };
-const ZONA_COR: Record<string, string> = { rural: '#2E7D32', quilombola: '#4A148C', assentamento: '#E65100', ribeirinha: '#01579B', indigena: '#BF360C', ceffa: '#F57F17' };
+const ZONA_COR: Record<string, string> = { rural: '#12723a', quilombola: '#6b3615', assentamento: '#87451d', ribeirinha: '#00609a', indigena: '#a8411a', ceffa: '#b06b00' };
 const ZONA_EMOJI: Record<string, string> = { rural: '🚜', quilombola: '⭐', assentamento: '🏡', ribeirinha: '🌊', indigena: '🪶', ceffa: '🌱' };
 
 const totalAlunos = escolasMock.reduce((s, e) => s + e.totalAlunos, 0);
@@ -23,14 +23,14 @@ export default function EscolasPage() {
 
         {/* LINK ESCOLAS MUNICIPAIS */}
         <a href="/escolas/municipais" style={{ display: 'block', textDecoration: 'none', marginBottom: 32 }}>
-          <div className="card" style={{ padding: 24, background: 'linear-gradient(135deg, #1B5E20 0%, #2E7D32 100%)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
+          <div className="card" style={{ padding: 24, background: 'linear-gradient(135deg, #044a1e 0%, #12723a 100%)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
             <div>
               <div style={{ fontSize: 18, fontWeight: 900, marginBottom: 6 }}>🗂️ Escolas Municipais do Campo — Censo Escolar 2024</div>
               <div style={{ fontSize: 14, opacity: 0.9 }}>
                 Consulte as <strong>6.472 escolas municipais do campo</strong> em atividade nos 217 municípios do Maranhão, com busca por nome, município e categoria (campo, assentamento, terra indígena, quilombola).
               </div>
             </div>
-            <span style={{ background: 'white', color: '#1B5E20', fontWeight: 800, padding: '12px 24px', borderRadius: 10, fontSize: 14, whiteSpace: 'nowrap' }}>
+            <span style={{ background: 'white', color: '#044a1e', fontWeight: 800, padding: '12px 24px', borderRadius: 10, fontSize: 14, whiteSpace: 'nowrap' }}>
               Acessar →
             </span>
           </div>
@@ -79,7 +79,7 @@ export default function EscolasPage() {
                         <td><strong>{e.nome}</strong></td>
                         <td>{e.municipio}</td>
                         <td style={{ fontSize: 13 }}>
-                          {e.povo && <span style={{ display: 'block', color: '#BF360C', fontWeight: 600 }}>{e.povo}</span>}
+                          {e.povo && <span style={{ display: 'block', color: '#a8411a', fontWeight: 600 }}>{e.povo}</span>}
                           {e.terraIndigena && <span style={{ display: 'block', color: 'var(--texto-claro)' }}>{e.terraIndigena}</span>}
                           {!e.povo && e.comunidade && <span style={{ color: 'var(--texto-claro)' }}>{e.comunidade}</span>}
                           {!e.povo && !e.comunidade && '—'}
@@ -87,7 +87,7 @@ export default function EscolasPage() {
                         <td>{e.niveis.map(n => n.charAt(0).toUpperCase() + n.slice(1)).join(', ')}</td>
                         <td style={{ fontWeight: 700, color: cor }}>{e.totalAlunos.toLocaleString('pt-BR')}</td>
                         <td>
-                          <span className="badge" style={{ background: '#E8F5E9', color: '#1B5E20', fontSize: 11 }}>
+                          <span className="badge" style={{ background: '#e4ece5', color: '#044a1e', fontSize: 11 }}>
                             {e.rede ? e.rede.charAt(0).toUpperCase() + e.rede.slice(1) : '—'}
                           </span>
                         </td>
@@ -110,7 +110,7 @@ export default function EscolasPage() {
           <p>
             <strong>Sobre as Políticas Públicas:</strong> Cada escola está cadastrada em programas como PNAE (Alimentação Escolar),
             PNATE (Transporte), PRONACAMPO, PDDE Campo, PNLD Campo/Indígena, Escola da Terra, PROCAMPO, PNEERQ e PNEEI-TEE.
-            Para ver os programas de cada escola em detalhes, use o aplicativo CREC-MA.
+            Para ver os programas de cada escola em detalhes, use o aplicativo CREDOC-MA.
           </p>
         </div>
 

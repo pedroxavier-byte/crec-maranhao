@@ -28,7 +28,7 @@ const AGENDA = [
 ];
 
 function formatDate(d: string) {
-  return new Date(d).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+  return new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
 export default function FopecPage() {
@@ -37,7 +37,7 @@ export default function FopecPage() {
   return (
     <>
       {/* HEADER */}
-      <div style={{ background: 'linear-gradient(135deg, #1B5E20, #2E7D32)', padding: '60px 24px 72px', textAlign: 'center' }}>
+      <div style={{ background: 'linear-gradient(135deg, #044a1e, #12723a)', padding: '60px 24px 72px', textAlign: 'center' }}>
         <div style={{ width: 90, height: 90, background: 'rgba(255,255,255,0.12)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 42, margin: '0 auto 20px', border: '2px solid rgba(255,255,255,0.3)' }}>🌿</div>
         <div style={{ fontSize: 36, fontWeight: 900, color: 'white', letterSpacing: 2 }}>FOPEC-MA</div>
         <div style={{ fontSize: 16, color: 'rgba(255,255,255,0.85)', marginTop: 8, maxWidth: 560, margin: '8px auto 0', lineHeight: 1.6 }}>
@@ -52,7 +52,7 @@ export default function FopecPage() {
 
         {/* O QUE É */}
         <div style={{ background: 'white', borderRadius: 12, padding: '36px', boxShadow: '0 4px 24px rgba(0,0,0,0.1)', marginBottom: 28 }}>
-          <h2 style={{ fontSize: 20, fontWeight: 800, color: '#1B5E20', marginBottom: 16 }}>O que é o FOPEC-MA</h2>
+          <h2 style={{ fontSize: 20, fontWeight: 800, color: '#044a1e', marginBottom: 16 }}>O que é o FOPEC-MA</h2>
           <p style={{ fontSize: 16, lineHeight: 1.8, marginBottom: 14 }}>
             O <strong>Fórum Popular de Educação do Campo do Maranhão (FOPEC-MA)</strong> é uma articulação estadual autônoma da sociedade civil
             formada por movimentos sociais, sindicatos, organizações populares e universidades que atuam na defesa dos direitos
@@ -67,15 +67,15 @@ export default function FopecPage() {
 
         {/* COMPOSIÇÃO */}
         <div style={{ background: 'white', borderRadius: 12, padding: '36px', boxShadow: '0 4px 24px rgba(0,0,0,0.1)', marginBottom: 28 }}>
-          <h2 style={{ fontSize: 20, fontWeight: 800, color: '#1B5E20', marginBottom: 6 }}>Composição</h2>
+          <h2 style={{ fontSize: 20, fontWeight: 800, color: '#044a1e', marginBottom: 6 }}>Composição</h2>
           <p style={{ fontSize: 14, color: 'var(--texto-claro)', marginBottom: 20 }}>Movimentos sociais, sindicatos e instituições que integram o fórum</p>
           {MOVIMENTOS.map((m, i) => (
             <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 14, padding: '14px 0', borderBottom: i < MOVIMENTOS.length - 1 ? '1px solid var(--borda)' : 'none' }}>
-              <div style={{ width: 44, height: 44, borderRadius: '50%', background: '#E8F5E9', border: '1px solid #A5D6A7', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, flexShrink: 0 }}>
+              <div style={{ width: 44, height: 44, borderRadius: '50%', background: '#e4ece5', border: '1px solid #9cc8a9', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, flexShrink: 0 }}>
                 {m.emoji}
               </div>
               <div>
-                <div style={{ fontSize: 16, fontWeight: 800, color: '#1B5E20' }}>{m.sigla}</div>
+                <div style={{ fontSize: 16, fontWeight: 800, color: '#044a1e' }}>{m.sigla}</div>
                 <div style={{ fontSize: 14, color: 'var(--texto-claro)', marginTop: 2, lineHeight: 1.4 }}>{m.nome}</div>
               </div>
             </div>
@@ -88,10 +88,10 @@ export default function FopecPage() {
 
         {/* PAUTAS */}
         <div style={{ background: 'white', borderRadius: 12, padding: '36px', boxShadow: '0 4px 24px rgba(0,0,0,0.1)', marginBottom: 28 }}>
-          <h2 style={{ fontSize: 20, fontWeight: 800, color: '#1B5E20', marginBottom: 20 }}>Nossas Pautas e Lutas</h2>
+          <h2 style={{ fontSize: 20, fontWeight: 800, color: '#044a1e', marginBottom: 20 }}>Nossas Pautas e Lutas</h2>
           <div className="grade-2">
             {PAUTAS.map((p, i) => (
-              <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '14px', background: '#F9FBE7', borderRadius: 8, border: '1px solid #DCEDC8' }}>
+              <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '14px', background: '#faf7ee', borderRadius: 8, border: '1px solid #e4ece5' }}>
                 <span style={{ fontSize: 24, flexShrink: 0 }}>{p.emoji}</span>
                 <div>
                   <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--texto)' }}>{p.titulo}</div>
@@ -104,10 +104,10 @@ export default function FopecPage() {
 
         {/* AGENDA */}
         <div style={{ background: 'white', borderRadius: 12, padding: '36px', boxShadow: '0 4px 24px rgba(0,0,0,0.1)', marginBottom: 28 }}>
-          <h2 style={{ fontSize: 20, fontWeight: 800, color: '#1B5E20', marginBottom: 20 }}>Agenda Recente</h2>
+          <h2 style={{ fontSize: 20, fontWeight: 800, color: '#044a1e', marginBottom: 20 }}>Agenda Recente</h2>
           {AGENDA.map((a, i) => (
             <div key={i} className="agenda-item">
-              <div className="agenda-data" style={{ background: a.destaque ? '#1B5E20' : '#757575' }}>{a.data}</div>
+              <div className="agenda-data" style={{ background: a.destaque ? '#044a1e' : '#4d5b52' }}>{a.data}</div>
               <div className="agenda-desc">{a.desc}</div>
             </div>
           ))}
@@ -116,10 +116,10 @@ export default function FopecPage() {
         {/* NOTÍCIAS */}
         {noticiasFopec.length > 0 && (
           <div style={{ marginBottom: 28 }}>
-            <h2 style={{ fontSize: 20, fontWeight: 800, color: '#1B5E20', marginBottom: 20 }}>📰 Notícias e Comunicados</h2>
+            <h2 style={{ fontSize: 20, fontWeight: 800, color: '#044a1e', marginBottom: 20 }}>📰 Notícias e Comunicados</h2>
             <div className="grade-2">
               {noticiasFopec.map(n => (
-                <a key={n.id} href={`/noticias/${n.id}`} className="card noticia-card" style={{ borderLeft: '4px solid #1B5E20' }}>
+                <a key={n.id} href={`/noticias/${n.id}`} className="card noticia-card" style={{ borderLeft: '4px solid #044a1e' }}>
                   <div className="card-body">
                     <div style={{ marginBottom: 10 }}>
                       <span className="badge badge-verde">{n.tipo.charAt(0).toUpperCase() + n.tipo.slice(1)}</span>
@@ -140,7 +140,7 @@ export default function FopecPage() {
         <div className="info-box">
           <p>
             <strong>ℹ️ Nota:</strong> O FOPEC-MA é uma articulação da sociedade civil, distinta do Fórum Estadual de Educação do Maranhão (FEE-MA),
-            que é instância governamental. Para mais informações, acesse o site do <a href="https://fonec.org" target="_blank" style={{ color: '#1B5E20', fontWeight: 700 }}>FONEC</a> ou
+            que é instância governamental. Para mais informações, acesse o site do <a href="https://fonec.org" target="_blank" style={{ color: '#044a1e', fontWeight: 700 }}>FONEC</a> ou
             dos movimentos sociais que o integram.
           </p>
         </div>

@@ -1,6 +1,6 @@
 import { legislacaoMock } from '@data/legislacao';
 
-const AMBITO_COR: Record<string, string> = { federal: '#C62828', estadual: '#1565C0', municipal: '#2E7D32' };
+const AMBITO_COR: Record<string, string> = { federal: '#d02318', estadual: '#00609a', municipal: '#12723a' };
 const AMBITO_LABEL: Record<string, string> = { federal: 'Federal', estadual: 'Estadual', municipal: 'Municipal' };
 
 export default function LegislacaoPage() {

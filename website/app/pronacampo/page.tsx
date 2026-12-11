@@ -11,19 +11,19 @@ const legislacaoPronacampo = legislacaoMock.filter(l =>
 
 const EIXOS = [
   {
-    num: '1', titulo: 'Gestão e Práticas Pedagógicas', cor: '#1565C0',
+    num: '1', titulo: 'Gestão e Práticas Pedagógicas', cor: '#00609a',
     acoes: ['Calendário escolar diferenciado (ciclos agrícolas)', 'Material didático contextualizado — PNLD Campo e Indígena', 'Apoio às escolas multisseriadas', 'Pedagogia da Alternância (CEFFAs e CFRs)'],
   },
   {
-    num: '2', titulo: 'Formação de Professores', cor: '#6A1B9A',
+    num: '2', titulo: 'Formação de Professores', cor: '#87451d',
     acoes: ['PROCAMPO — Licenciatura em Educação do Campo', 'Escola da Terra — Classes multisseriadas', 'PARFOR — Formação de professores leigos', 'Especialização em Pedagogia da Alternância'],
   },
   {
-    num: '3', titulo: 'EJA e Educação Profissional', cor: '#E65100',
+    num: '3', titulo: 'EJA e Educação Profissional', cor: '#87451d',
     acoes: ['PRONERA — Educação na Reforma Agrária', 'EJA integrada à formação profissional no campo', 'Alfabetização de jovens e adultos camponeses', 'PRONATEC Campo — cursos técnicos'],
   },
   {
-    num: '4', titulo: 'Infraestrutura', cor: '#BF360C',
+    num: '4', titulo: 'Infraestrutura', cor: '#a8411a',
     acoes: ['PDDE Campo — Manutenção e melhoria das escolas', 'PDDE Água e Esgoto nas escolas', 'Construção e reforma de escolas do campo', 'Transporte escolar — PNATE'],
   },
 ];
@@ -40,14 +40,14 @@ const PROGRAMAS = [
 ];
 
 function formatDate(d: string) {
-  return new Date(d).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+  return new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
 export default function PronacampoPage() {
   return (
     <>
       {/* HERO */}
-      <div style={{ background: 'linear-gradient(135deg, #1B5E20 0%, #2E7D32 60%, #388E3C 100%)', padding: '60px 24px', textAlign: 'center', color: 'white' }}>
+      <div style={{ background: 'linear-gradient(135deg, #044a1e 0%, #12723a 60%, #1d974e 100%)', padding: '60px 24px', textAlign: 'center', color: 'white' }}>
         <div style={{ maxWidth: 800, margin: '0 auto' }}>
           <img
             src="https://www.gov.br/mec/pt-br/novo-pronacampo/novo-pronacampo/@@govbr.institucional.banner/b8ad8983-fbb0-4275-b53b-851f7441e9cf/@@images/a31d7c72-5002-40f0-b60a-0513bbe5cb3f.webp"
@@ -88,9 +88,9 @@ export default function PronacampoPage() {
               { emoji: '🌿', label: 'Extrativistas e povos das florestas' },
               { emoji: '🏡', label: 'Acampados e assentados da reforma agrária' },
             ].map((s, i) => (
-              <div key={i} style={{ background: '#E8F5E9', borderRadius: 8, padding: '12px 14px', display: 'flex', alignItems: 'center', gap: 10 }}>
+              <div key={i} style={{ background: '#e4ece5', borderRadius: 8, padding: '12px 14px', display: 'flex', alignItems: 'center', gap: 10 }}>
                 <span style={{ fontSize: 22 }}>{s.emoji}</span>
-                <span style={{ fontSize: 13, fontWeight: 600, color: '#2E7D32', lineHeight: 1.4 }}>{s.label}</span>
+                <span style={{ fontSize: 13, fontWeight: 600, color: '#12723a', lineHeight: 1.4 }}>{s.label}</span>
               </div>
             ))}
           </div>
@@ -101,11 +101,11 @@ export default function PronacampoPage() {
           <h2 style={{ fontSize: 22, fontWeight: 800, color: 'var(--verde)', marginBottom: 20 }}>📅 Histórico</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             {[
-              { ano: '2010', texto: 'Decreto 7.352 institui a Política de Educação do Campo e o PRONERA', cor: '#1565C0' },
-              { ano: '2013', texto: 'Portaria MEC nº 86 cria o PRONACAMPO com 4 eixos estruturantes', cor: '#2E7D32' },
-              { ano: '2019–22', texto: 'Desmonte das políticas de Educação do Campo no governo anterior', cor: '#C62828' },
-              { ano: '2023', texto: 'Retomada e reconstrução das políticas no governo Lula/SECADI', cor: '#E65100' },
-              { ano: '2025', texto: 'Portaria MEC nº 538 institui o Novo PRONACAMPO ampliado para águas e florestas', cor: '#1B5E20' },
+              { ano: '2010', texto: 'Decreto 7.352 institui a Política de Educação do Campo e o PRONERA', cor: '#00609a' },
+              { ano: '2013', texto: 'Portaria MEC nº 86 cria o PRONACAMPO com 4 eixos estruturantes', cor: '#12723a' },
+              { ano: '2019–22', texto: 'Desmonte das políticas de Educação do Campo no governo anterior', cor: '#d02318' },
+              { ano: '2023', texto: 'Retomada e reconstrução das políticas no governo Lula/SECADI', cor: '#87451d' },
+              { ano: '2025', texto: 'Portaria MEC nº 538 institui o Novo PRONACAMPO ampliado para águas e florestas', cor: '#044a1e' },
             ].map((item, i) => (
               <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 16 }}>
                 <div style={{ background: item.cor + '15', color: item.cor, fontWeight: 800, fontSize: 12, padding: '4px 10px', borderRadius: 6, minWidth: 60, textAlign: 'center', flexShrink: 0 }}>
@@ -165,12 +165,12 @@ export default function PronacampoPage() {
                 <div key={l.id} className="card">
                   <div className="card-body">
                     <div style={{ display: 'flex', alignItems: 'flex-start', gap: 16 }}>
-                      <div style={{ background: '#E8F5E9', borderRadius: 8, padding: '8px 12px', textAlign: 'center', flexShrink: 0 }}>
+                      <div style={{ background: '#e4ece5', borderRadius: 8, padding: '8px 12px', textAlign: 'center', flexShrink: 0 }}>
                         <div style={{ fontSize: 10, fontWeight: 800, color: 'var(--verde)', textTransform: 'uppercase' }}>{l.tipo}</div>
                       </div>
                       <div>
                         <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--verde)', marginBottom: 4 }}>{l.titulo}</div>
-                        <div style={{ fontSize: 12, color: 'var(--texto-claro)', marginBottom: 8 }}>{l.numero} · {new Date(l.dataPublicacao).toLocaleDateString('pt-BR')}</div>
+                        <div style={{ fontSize: 12, color: 'var(--texto-claro)', marginBottom: 8 }}>{l.numero} · {new Date(l.dataPublicacao + 'T12:00:00').toLocaleDateString('pt-BR')}</div>
                         <p style={{ fontSize: 13, color: 'var(--texto)', lineHeight: 1.5, margin: 0 }}>{l.descricao}</p>
                         {l.url && (
                           <a href={l.url} target="_blank" rel="noopener noreferrer" className="material-link" style={{ marginTop: 8, display: 'inline-block' }}>
@@ -195,7 +195,7 @@ export default function PronacampoPage() {
                 <a key={n.id} href={`/noticias/${n.id}`} className="card noticia-card">
                   <div className="card-body">
                     {n.entidade && (
-                      <div style={{ fontSize: 11, fontWeight: 700, color: '#1B5E20', background: '#E8F5E9', display: 'inline-block', padding: '3px 8px', borderRadius: 4, marginBottom: 8 }}>
+                      <div style={{ fontSize: 11, fontWeight: 700, color: '#044a1e', background: '#e4ece5', display: 'inline-block', padding: '3px 8px', borderRadius: 4, marginBottom: 8 }}>
                         {n.entidade}
                       </div>
                     )}

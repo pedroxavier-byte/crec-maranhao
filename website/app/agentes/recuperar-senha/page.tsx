@@ -42,18 +42,18 @@ export default function RecuperarSenhaPage() {
         </p>
 
         {/* Passo a passo após o envio */}
-        <div style={{ background: '#E8F5E9', border: '1px solid #A5D6A7', borderRadius: 12, padding: 24, textAlign: 'left', marginBottom: 28 }}>
-          <p style={{ fontWeight: 800, color: '#1B5E20', marginBottom: 12, fontSize: 14 }}>📋 O que fazer agora:</p>
-          <ol style={{ margin: 0, paddingLeft: 20, fontSize: 14, color: '#2E7D32', lineHeight: 2.2 }}>
+        <div style={{ background: '#e4ece5', border: '1px solid #9cc8a9', borderRadius: 12, padding: 24, textAlign: 'left', marginBottom: 28 }}>
+          <p style={{ fontWeight: 800, color: '#044a1e', marginBottom: 12, fontSize: 14 }}>📋 O que fazer agora:</p>
+          <ol style={{ margin: 0, paddingLeft: 20, fontSize: 14, color: '#12723a', lineHeight: 2.2 }}>
             <li>Abra o seu e-mail (<strong>{email}</strong>)</li>
-            <li>Procure a mensagem de <strong>"Recuperação de Senha — CREC-MA"</strong></li>
+            <li>Procure a mensagem de <strong>"Recuperação de Senha — CREDOC-MA"</strong></li>
             <li>Verifique também a pasta de <strong>Spam / Lixo eletrônico</strong></li>
             <li>Clique no botão <strong>"Redefinir minha senha"</strong> no e-mail</li>
             <li>Você será redirecionado para criar uma nova senha</li>
           </ol>
         </div>
 
-        <div style={{ background: '#FFF8E1', border: '1px solid #FFE082', borderRadius: 10, padding: 16, marginBottom: 24, fontSize: 13, color: '#E65100', textAlign: 'left' }}>
+        <div style={{ background: '#fff7d6', border: '1px solid #f3d77a', borderRadius: 10, padding: 16, marginBottom: 24, fontSize: 13, color: '#87451d', textAlign: 'left' }}>
           ⏰ <strong>Atenção:</strong> O link expira em <strong>1 hora</strong>. Se não receber o e-mail em alguns minutos, verifique o spam ou solicite novamente.
         </div>
 
@@ -74,15 +74,15 @@ export default function RecuperarSenhaPage() {
     <>
       <div style={{ background: 'var(--verde)', padding: '40px 24px', textAlign: 'center', color: 'white' }}>
         <h1 style={{ fontSize: 24, fontWeight: 900, marginBottom: 8 }}>🔑 Recuperar Senha</h1>
-        <p style={{ opacity: 0.85, fontSize: 14 }}>Agente Territorial — CREC-MA</p>
+        <p style={{ opacity: 0.85, fontSize: 14 }}>Agente Territorial — CREDOC-MA</p>
       </div>
 
       <div className="content-area" style={{ maxWidth: 480 }}>
 
         {/* Instruções orientadoras */}
-        <div style={{ background: '#E3F2FD', border: '1px solid #90CAF9', borderRadius: 12, padding: 20, marginBottom: 24 }}>
-          <p style={{ fontWeight: 800, color: '#1565C0', marginBottom: 10, fontSize: 14 }}>ℹ️ Como funciona a recuperação de senha?</p>
-          <ol style={{ margin: 0, paddingLeft: 18, fontSize: 13, color: '#1976D2', lineHeight: 2 }}>
+        <div style={{ background: '#e2f0f9', border: '1px solid #9fcbe6', borderRadius: 12, padding: 20, marginBottom: 24 }}>
+          <p style={{ fontWeight: 800, color: '#00609a', marginBottom: 10, fontSize: 14 }}>ℹ️ Como funciona a recuperação de senha?</p>
+          <ol style={{ margin: 0, paddingLeft: 18, fontSize: 13, color: '#0079be', lineHeight: 2 }}>
             <li>Digite o e-mail que você usou no cadastro</li>
             <li>Clique em <strong>"Enviar link de recuperação"</strong></li>
             <li>Acesse seu e-mail e clique no link recebido</li>
@@ -107,13 +107,13 @@ export default function RecuperarSenhaPage() {
                 placeholder="seu@email.com"
                 autoFocus
               />
-              <p style={{ fontSize: 12, color: '#9E9E9E', marginTop: 6 }}>
+              <p style={{ fontSize: 12, color: '#7b877f', marginTop: 6 }}>
                 Use o mesmo e-mail informado no momento do cadastro.
               </p>
             </div>
 
             {erro && (
-              <div style={{ background: '#FFEBEE', border: '1px solid #FFCDD2', borderRadius: 8, padding: 14, marginBottom: 16, color: '#C62828', fontSize: 14 }}>
+              <div style={{ background: '#fbe4e2', border: '1px solid #f3b9b4', borderRadius: 8, padding: 14, marginBottom: 16, color: '#d02318', fontSize: 14 }}>
                 ⚠️ {erro}
               </div>
             )}
@@ -127,7 +127,7 @@ export default function RecuperarSenhaPage() {
             </button>
           </form>
 
-          <div style={{ textAlign: 'center', marginTop: 20, paddingTop: 20, borderTop: '1px solid #E0E0E0' }}>
+          <div style={{ textAlign: 'center', marginTop: 20, paddingTop: 20, borderTop: '1px solid #dfe5dc' }}>
             <a href="/agentes/login" style={{ fontSize: 13, color: 'var(--verde)', fontWeight: 700 }}>
               ← Voltar ao login
             </a>
@@ -135,9 +135,9 @@ export default function RecuperarSenhaPage() {
         </div>
 
         {/* Dica de suporte */}
-        <div style={{ textAlign: 'center', marginTop: 16, padding: '12px 16px', background: '#FFF8E1', borderRadius: 10, border: '1px solid #FFE082' }}>
-          <p style={{ fontSize: 12, color: '#795548', margin: 0 }}>
-            ❓ Não lembra o e-mail cadastrado? Entre em contato com o administrador do CREC-MA.
+        <div style={{ textAlign: 'center', marginTop: 16, padding: '12px 16px', background: '#fff7d6', borderRadius: 10, border: '1px solid #f3d77a' }}>
+          <p style={{ fontSize: 12, color: '#87451d', margin: 0 }}>
+            ❓ Não lembra o e-mail cadastrado? Entre em contato com o administrador do CREDOC-MA.
           </p>
         </div>
       </div>
@@ -145,5 +145,5 @@ export default function RecuperarSenhaPage() {
   );
 }
 
-const labelStyle: React.CSSProperties = { display: 'block', fontSize: 13, fontWeight: 700, color: '#424242', marginBottom: 6 };
-const inputStyle: React.CSSProperties = { width: '100%', border: '1px solid #E0E0E0', borderRadius: 8, padding: '10px 12px', fontSize: 14, outline: 'none', boxSizing: 'border-box' };
+const labelStyle: React.CSSProperties = { display: 'block', fontSize: 13, fontWeight: 700, color: '#2f3a33', marginBottom: 6 };
+const inputStyle: React.CSSProperties = { width: '100%', border: '1px solid #dfe5dc', borderRadius: 8, padding: '10px 12px', fontSize: 14, outline: 'none', boxSizing: 'border-box' };

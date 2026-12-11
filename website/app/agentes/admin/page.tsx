@@ -58,9 +58,9 @@ export default function AdminPage() {
   if (!logado) {
     return (
       <>
-        <div style={{ background: '#B71C1C', padding: '40px 24px', textAlign: 'center', color: 'white' }}>
+        <div style={{ background: '#a81c13', padding: '40px 24px', textAlign: 'center', color: 'white' }}>
           <h1 style={{ fontSize: 24, fontWeight: 900 }}>🛡️ Área Administrativa</h1>
-          <p style={{ opacity: 0.85, fontSize: 14, marginTop: 8 }}>CREC-MA — Acesso restrito</p>
+          <p style={{ opacity: 0.85, fontSize: 14, marginTop: 8 }}>CREDOC-MA — Acesso restrito</p>
         </div>
         <div className="content-area" style={{ maxWidth: 400 }}>
           <div className="card" style={{ padding: 32 }}>
@@ -73,8 +73,8 @@ export default function AdminPage() {
                 <label style={labelStyle}>Senha</label>
                 <input style={inputStyle} type="password" required value={senha} onChange={e => setSenha(e.target.value)} />
               </div>
-              {erro && <div style={{ color: '#C62828', fontSize: 13, marginBottom: 12 }}>⚠️ {erro}</div>}
-              <button type="submit" style={{ width: '100%', background: '#B71C1C', color: 'white', border: 'none', borderRadius: 10, padding: 14, fontSize: 15, fontWeight: 800, cursor: 'pointer' }}>
+              {erro && <div style={{ color: '#d02318', fontSize: 13, marginBottom: 12 }}>⚠️ {erro}</div>}
+              <button type="submit" style={{ width: '100%', background: '#a81c13', color: 'white', border: 'none', borderRadius: 10, padding: 14, fontSize: 15, fontWeight: 800, cursor: 'pointer' }}>
                 🔐 Entrar
               </button>
             </form>
@@ -89,31 +89,31 @@ export default function AdminPage() {
 
   return (
     <>
-      <div style={{ background: '#B71C1C', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+      <div style={{ background: '#a81c13', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
         <div>
-          <div style={{ color: 'rgba(255,255,255,0.75)', fontSize: 12 }}>Painel Administrativo — CREC-MA</div>
+          <div style={{ color: 'rgba(255,255,255,0.75)', fontSize: 12 }}>Painel Administrativo — CREDOC-MA</div>
           <div style={{ color: 'white', fontSize: 18, fontWeight: 900 }}>🛡️ Gestão de Agentes Territoriais</div>
         </div>
         <button onClick={() => { localStorage.removeItem('admin_crec'); setLogado(false); }} style={{ background: 'rgba(255,255,255,0.2)', border: '1px solid rgba(255,255,255,0.4)', color: 'white', padding: '8px 16px', borderRadius: 8, cursor: 'pointer', fontWeight: 700, fontSize: 13 }}>Sair</button>
       </div>
 
       {/* ESTATÍSTICAS */}
-      <div style={{ background: '#FFEBEE', padding: '16px 32px', display: 'flex', gap: 32, flexWrap: 'wrap' }}>
+      <div style={{ background: '#fbe4e2', padding: '16px 32px', display: 'flex', gap: 32, flexWrap: 'wrap' }}>
         {[
-          { num: pendentes.length, label: 'Aguardando aprovação', cor: '#E65100' },
-          { num: aprovados.length, label: 'Agentes aprovados', cor: '#1B5E20' },
-          { num: pesquisas.length, label: 'Pesquisas registradas', cor: '#01579B' },
-          { num: acoes.length, label: 'Ações registradas', cor: '#6A1B9A' },
+          { num: pendentes.length, label: 'Aguardando aprovação', cor: '#87451d' },
+          { num: aprovados.length, label: 'Agentes aprovados', cor: '#044a1e' },
+          { num: pesquisas.length, label: 'Pesquisas registradas', cor: '#00609a' },
+          { num: acoes.length, label: 'Ações registradas', cor: '#87451d' },
         ].map((s, i) => (
           <div key={i}>
             <div style={{ fontSize: 28, fontWeight: 900, color: s.cor }}>{s.num}</div>
-            <div style={{ fontSize: 12, color: '#616161', fontWeight: 600 }}>{s.label}</div>
+            <div style={{ fontSize: 12, color: '#4d5b52', fontWeight: 600 }}>{s.label}</div>
           </div>
         ))}
       </div>
 
       {/* ABAS */}
-      <div style={{ background: 'white', borderBottom: '2px solid #E0E0E0', display: 'flex', padding: '0 24px' }}>
+      <div style={{ background: 'white', borderBottom: '2px solid #dfe5dc', display: 'flex', padding: '0 24px' }}>
         {[
           { id: 'pendentes', label: `⏳ Pendentes (${pendentes.length})` },
           { id: 'aprovados', label: `✅ Aprovados (${aprovados.length})` },
@@ -121,7 +121,7 @@ export default function AdminPage() {
           { id: 'acoes', label: `🏛️ Ações (${acoes.length})` },
         ].map(a => (
           <button key={a.id} onClick={() => setAba(a.id as any)}
-            style={{ padding: '14px 16px', border: 'none', background: 'none', fontWeight: 700, fontSize: 13, cursor: 'pointer', borderBottom: aba === a.id ? '3px solid #B71C1C' : '3px solid transparent', color: aba === a.id ? '#B71C1C' : '#757575' }}>
+            style={{ padding: '14px 16px', border: 'none', background: 'none', fontWeight: 700, fontSize: 13, cursor: 'pointer', borderBottom: aba === a.id ? '3px solid #a81c13' : '3px solid transparent', color: aba === a.id ? '#a81c13' : '#4d5b52' }}>
             {a.label}
           </button>
         ))}
@@ -134,7 +134,7 @@ export default function AdminPage() {
         {aba === 'pendentes' && !loading && (
           <div>
             {pendentes.length === 0 ? <p style={{ textAlign: 'center', color: 'var(--texto-claro)', padding: 40 }}>Nenhum cadastro pendente.</p> : pendentes.map(a => (
-              <div key={a.id} className="card" style={{ marginBottom: 16, borderLeft: '4px solid #E65100' }}>
+              <div key={a.id} className="card" style={{ marginBottom: 16, borderLeft: '4px solid #87451d' }}>
                 <div className="card-body">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
                     <div>
@@ -143,11 +143,11 @@ export default function AdminPage() {
                       <div style={{ fontSize: 13, color: 'var(--texto-claro)' }}>🪪 CPF: {a.cpf}</div>
                       {a.organizacao && <div style={{ fontSize: 13, color: 'var(--texto-claro)' }}>🏛️ {a.organizacao}</div>}
                       <div style={{ fontSize: 13, color: 'var(--verde)', fontWeight: 600, marginTop: 4 }}>📍 {a.municipios?.join(', ')}</div>
-                      <div style={{ fontSize: 12, color: '#9E9E9E', marginTop: 4 }}>Cadastrado em: {new Date(a.created_at).toLocaleDateString('pt-BR')}</div>
+                      <div style={{ fontSize: 12, color: '#7b877f', marginTop: 4 }}>Cadastrado em: {new Date(a.created_at).toLocaleDateString('pt-BR')}</div>
                     </div>
                     <div style={{ display: 'flex', gap: 8 }}>
-                      <button onClick={() => aprovar(a.id)} style={{ background: '#1B5E20', color: 'white', border: 'none', borderRadius: 8, padding: '10px 20px', cursor: 'pointer', fontWeight: 800, fontSize: 14 }}>✅ Aprovar</button>
-                      <button onClick={() => rejeitar(a.id)} style={{ background: '#C62828', color: 'white', border: 'none', borderRadius: 8, padding: '10px 20px', cursor: 'pointer', fontWeight: 800, fontSize: 14 }}>❌ Rejeitar</button>
+                      <button onClick={() => aprovar(a.id)} style={{ background: '#044a1e', color: 'white', border: 'none', borderRadius: 8, padding: '10px 20px', cursor: 'pointer', fontWeight: 800, fontSize: 14 }}>✅ Aprovar</button>
+                      <button onClick={() => rejeitar(a.id)} style={{ background: '#d02318', color: 'white', border: 'none', borderRadius: 8, padding: '10px 20px', cursor: 'pointer', fontWeight: 800, fontSize: 14 }}>❌ Rejeitar</button>
                     </div>
                   </div>
                 </div>
@@ -181,8 +181,8 @@ export default function AdminPage() {
                 <div className="card-body">
                   <div style={{ fontWeight: 800, fontSize: 15, color: 'var(--verde)' }}>{p.escola_nome}</div>
                   <div style={{ fontSize: 13, color: 'var(--texto-claro)' }}>📍 {p.municipio} · 📅 {new Date(p.data_visita).toLocaleDateString('pt-BR')}</div>
-                  <div style={{ fontSize: 13, color: '#424242', marginTop: 4 }}>👤 Agente: {p.agente_nome}</div>
-                  {p.observacoes && <p style={{ fontSize: 13, color: '#616161', marginTop: 8 }}>{p.observacoes}</p>}
+                  <div style={{ fontSize: 13, color: '#2f3a33', marginTop: 4 }}>👤 Agente: {p.agente_nome}</div>
+                  {p.observacoes && <p style={{ fontSize: 13, color: '#4d5b52', marginTop: 8 }}>{p.observacoes}</p>}
                 </div>
               </div>
             ))}
@@ -195,10 +195,10 @@ export default function AdminPage() {
             {acoes.map(a => (
               <div key={a.id} className="card" style={{ marginBottom: 12 }}>
                 <div className="card-body">
-                  <div style={{ fontWeight: 800, fontSize: 15, color: '#01579B' }}>📍 {a.municipio}</div>
+                  <div style={{ fontWeight: 800, fontSize: 15, color: '#00609a' }}>📍 {a.municipio}</div>
                   <div style={{ fontSize: 13, color: 'var(--texto-claro)' }}>📅 {new Date(a.data_acao).toLocaleDateString('pt-BR')} · 👤 {a.agente_nome}</div>
-                  {a.descricao && <p style={{ fontSize: 13, color: '#424242', marginTop: 8 }}>{a.descricao}</p>}
-                  {a.documento_nome && <a href={a.documento_url} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: '#01579B', fontWeight: 700, display: 'inline-block', marginTop: 8 }}>📄 {a.documento_nome}</a>}
+                  {a.descricao && <p style={{ fontSize: 13, color: '#2f3a33', marginTop: 8 }}>{a.descricao}</p>}
+                  {a.documento_nome && <a href={a.documento_url} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: '#00609a', fontWeight: 700, display: 'inline-block', marginTop: 8 }}>📄 {a.documento_nome}</a>}
                 </div>
               </div>
             ))}
@@ -209,5 +209,5 @@ export default function AdminPage() {
   );
 }
 
-const labelStyle: React.CSSProperties = { display: 'block', fontSize: 13, fontWeight: 700, color: '#424242', marginBottom: 6 };
-const inputStyle: React.CSSProperties = { width: '100%', border: '1px solid #E0E0E0', borderRadius: 8, padding: '10px 12px', fontSize: 14, outline: 'none', boxSizing: 'border-box' };
+const labelStyle: React.CSSProperties = { display: 'block', fontSize: 13, fontWeight: 700, color: '#2f3a33', marginBottom: 6 };
+const inputStyle: React.CSSProperties = { width: '100%', border: '1px solid #dfe5dc', borderRadius: 8, padding: '10px 12px', fontSize: 14, outline: 'none', boxSizing: 'border-box' };

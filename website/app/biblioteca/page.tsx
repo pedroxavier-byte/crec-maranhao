@@ -14,14 +14,14 @@ const AREAS: Record<string, string> = {
 };
 
 const TIPO_COR: Record<string, string> = {
-  artigo: '#1565C0',
-  livro: '#6A1B9A',
-  cartilha: '#2E7D32',
-  video: '#C62828',
-  plano_aula: '#E65100',
-  pesquisa: '#4A148C',
-  legislacao: '#B71C1C',
-  outro: '#757575',
+  artigo: '#00609a',
+  livro: '#87451d',
+  cartilha: '#12723a',
+  video: '#d02318',
+  plano_aula: '#87451d',
+  pesquisa: '#6b3615',
+  legislacao: '#a81c13',
+  outro: '#4d5b52',
 };
 
 export default function BibliotecaPage() {
@@ -62,7 +62,7 @@ export default function BibliotecaPage() {
               </h2>
               <div className="grade-3">
                 {lista.map(m => {
-                  const cor = TIPO_COR[m.tipo] || '#757575';
+                  const cor = TIPO_COR[m.tipo] || '#4d5b52';
                   return (
                     <div key={m.id} className="card">
                       <div className="card-body">

@@ -36,7 +36,7 @@ export default function LoginAgentePage() {
       }
 
       if (agente.status === 'rejeitado') {
-        setErro('Seu cadastro foi rejeitado. Entre em contato com o CREC-MA.');
+        setErro('Seu cadastro foi rejeitado. Entre em contato com o CREDOC-MA.');
         setStatus('error');
         return;
       }
@@ -52,7 +52,7 @@ export default function LoginAgentePage() {
     <>
       <div style={{ background: 'var(--verde)', padding: '40px 24px', textAlign: 'center', color: 'white' }}>
         <h1 style={{ fontSize: 26, fontWeight: 900, marginBottom: 8 }}>🔐 Entrar no Portal</h1>
-        <p style={{ opacity: 0.85, fontSize: 14 }}>Agente Territorial — CREC-MA</p>
+        <p style={{ opacity: 0.85, fontSize: 14 }}>Agente Territorial — CREDOC-MA</p>
       </div>
 
       <div className="content-area" style={{ maxWidth: 440 }}>
@@ -68,7 +68,7 @@ export default function LoginAgentePage() {
             </div>
 
             {erro && (
-              <div style={{ background: '#FFEBEE', border: '1px solid #FFCDD2', borderRadius: 8, padding: 14, marginBottom: 16, color: '#C62828', fontSize: 14 }}>
+              <div style={{ background: '#fbe4e2', border: '1px solid #f3b9b4', borderRadius: 8, padding: 14, marginBottom: 16, color: '#d02318', fontSize: 14 }}>
                 ⚠️ {erro}
               </div>
             )}
@@ -78,9 +78,9 @@ export default function LoginAgentePage() {
             </button>
           </form>
 
-          <div style={{ textAlign: 'center', marginTop: 20, paddingTop: 20, borderTop: '1px solid #E0E0E0' }}>
+          <div style={{ textAlign: 'center', marginTop: 20, paddingTop: 20, borderTop: '1px solid #dfe5dc' }}>
             <p style={{ fontSize: 13, color: 'var(--texto-claro)', marginBottom: 8 }}>
-              <a href="/agentes/recuperar-senha" style={{ color: '#E65100', fontWeight: 700 }}>🔑 Esqueceu sua senha?</a>
+              <a href="/agentes/recuperar-senha" style={{ color: '#87451d', fontWeight: 700 }}>🔑 Esqueceu sua senha?</a>
             </p>
             <p style={{ fontSize: 13, color: 'var(--texto-claro)' }}>
               Ainda não tem cadastro?{' '}
@@ -100,5 +100,5 @@ export default function LoginAgentePage() {
   );
 }
 
-const labelStyle: React.CSSProperties = { display: 'block', fontSize: 13, fontWeight: 700, color: '#424242', marginBottom: 6 };
-const inputStyle: React.CSSProperties = { width: '100%', border: '1px solid #E0E0E0', borderRadius: 8, padding: '10px 12px', fontSize: 14, outline: 'none', boxSizing: 'border-box' };
+const labelStyle: React.CSSProperties = { display: 'block', fontSize: 13, fontWeight: 700, color: '#2f3a33', marginBottom: 6 };
+const inputStyle: React.CSSProperties = { width: '100%', border: '1px solid #dfe5dc', borderRadius: 8, padding: '10px 12px', fontSize: 14, outline: 'none', boxSizing: 'border-box' };

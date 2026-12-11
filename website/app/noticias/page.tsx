@@ -1,10 +1,10 @@
 import { noticiasMock } from '@data/noticias';
 
-const TIPO_COR: Record<string, string> = { noticia: '#E65100', evento: '#1B5E20', edital: '#6A1B9A', comunicado: '#01579B' };
+const TIPO_COR: Record<string, string> = { noticia: '#87451d', evento: '#044a1e', edital: '#87451d', comunicado: '#00609a' };
 const TIPO_LABEL: Record<string, string> = { noticia: 'Notícia', evento: 'Evento', edital: 'Edital', comunicado: 'Comunicado' };
 
 function formatDate(d: string) {
-  return new Date(d).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+  return new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
 }
 
 export default function NoticiasPage() {
@@ -12,12 +12,12 @@ export default function NoticiasPage() {
     <>
       <div className="page-header">
         <h1>📰 Notícias & Eventos</h1>
-        <p>{noticiasMock.length} publicações do CREC-MA e parceiros</p>
+        <p>{noticiasMock.length} publicações do CREDOC-MA e parceiros</p>
       </div>
       <div className="content-area">
         <div className="grade-2">
           {noticiasMock.sort((a, b) => b.dataPublicacao.localeCompare(a.dataPublicacao)).map(n => {
-            const cor = TIPO_COR[n.tipo] || '#1B5E20';
+            const cor = TIPO_COR[n.tipo] || '#044a1e';
             return (
               <a key={n.id} href={`/noticias/${n.id}`} className={`card noticia-card ${n.destaque ? 'noticia-destaque' : ''}`}>
                 <div className="card-body">

@@ -1,10 +1,10 @@
 import { noticiasMock } from '@data/noticias';
 import { notFound } from 'next/navigation';
 
-const TIPO_COR: Record<string, string> = { noticia: '#E65100', evento: '#1B5E20', edital: '#6A1B9A', comunicado: '#01579B' };
+const TIPO_COR: Record<string, string> = { noticia: '#87451d', evento: '#044a1e', edital: '#87451d', comunicado: '#00609a' };
 
 function formatDate(d: string) {
-  return new Date(d).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+  return new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
 }
 
 export function generateStaticParams() {
@@ -15,7 +15,7 @@ export default function NoticiaPage({ params }: { params: { id: string } }) {
   const noticia = noticiasMock.find(n => n.id === params.id);
   if (!noticia) notFound();
 
-  const cor = TIPO_COR[noticia.tipo] || '#1B5E20';
+  const cor = TIPO_COR[noticia.tipo] || '#044a1e';
 
   return (
     <>

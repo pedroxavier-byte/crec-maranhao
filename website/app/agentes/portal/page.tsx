@@ -93,7 +93,7 @@ export default function PortalAgentePage() {
       {/* HEADER */}
       <div style={{ background: 'var(--verde)', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
         <div>
-          <div style={{ color: 'rgba(255,255,255,0.75)', fontSize: 12, fontWeight: 600 }}>Portal do Agente Territorial — CREC-MA</div>
+          <div style={{ color: 'rgba(255,255,255,0.75)', fontSize: 12, fontWeight: 600 }}>Portal do Agente Territorial — CREDOC-MA</div>
           <div style={{ color: 'white', fontSize: 18, fontWeight: 900 }}>👋 Olá, {agente?.nome.split(' ')[0]}!</div>
           <div style={{ color: 'rgba(255,255,255,0.75)', fontSize: 12 }}>{agente?.municipios?.join(', ')}</div>
         </div>
@@ -103,7 +103,7 @@ export default function PortalAgentePage() {
       </div>
 
       {/* ABAS */}
-      <div style={{ background: 'white', borderBottom: '2px solid #E0E0E0', display: 'flex', padding: '0 24px', gap: 4, overflowX: 'auto' }}>
+      <div style={{ background: 'white', borderBottom: '2px solid #dfe5dc', display: 'flex', padding: '0 24px', gap: 4, overflowX: 'auto' }}>
         {[
           { id: 'inicio', label: '🏠 Início' },
           { id: 'pesquisas', label: `🏫 Pesquisas (${pesquisas.length})` },
@@ -112,23 +112,23 @@ export default function PortalAgentePage() {
           { id: 'nova-acao', label: '➕ Nova Ação' },
         ].map(a => (
           <button key={a.id} onClick={() => { setAba(a.id as any); setMsg(''); }}
-            style={{ padding: '14px 16px', border: 'none', background: 'none', fontWeight: 700, fontSize: 13, cursor: 'pointer', borderBottom: aba === a.id ? '3px solid var(--verde)' : '3px solid transparent', color: aba === a.id ? 'var(--verde)' : '#757575', whiteSpace: 'nowrap' }}>
+            style={{ padding: '14px 16px', border: 'none', background: 'none', fontWeight: 700, fontSize: 13, cursor: 'pointer', borderBottom: aba === a.id ? '3px solid var(--verde)' : '3px solid transparent', color: aba === a.id ? 'var(--verde)' : '#4d5b52', whiteSpace: 'nowrap' }}>
             {a.label}
           </button>
         ))}
       </div>
 
       <div className="content-area">
-        {msg && <div style={{ background: msg.includes('✅') ? '#E8F5E9' : '#FFEBEE', border: `1px solid ${msg.includes('✅') ? '#A5D6A7' : '#FFCDD2'}`, borderRadius: 8, padding: 14, marginBottom: 20, color: msg.includes('✅') ? '#1B5E20' : '#C62828', fontWeight: 600 }}>{msg}</div>}
+        {msg && <div style={{ background: msg.includes('✅') ? '#e4ece5' : '#fbe4e2', border: `1px solid ${msg.includes('✅') ? '#9cc8a9' : '#f3b9b4'}`, borderRadius: 8, padding: 14, marginBottom: 20, color: msg.includes('✅') ? '#044a1e' : '#d02318', fontWeight: 600 }}>{msg}</div>}
 
         {/* INÍCIO */}
         {aba === 'inicio' && (
           <div>
             <div className="grade-3" style={{ marginBottom: 32 }}>
               {[
-                { num: pesquisas.length, label: 'Pesquisas Registradas', emoji: '🏫', cor: '#1B5E20' },
-                { num: acoes.length, label: 'Ações nas Secretarias', emoji: '🏛️', cor: '#01579B' },
-                { num: pesquisas.filter(p => p.status === 'enviado').length, label: 'Enviadas', emoji: '✅', cor: '#2E7D32' },
+                { num: pesquisas.length, label: 'Pesquisas Registradas', emoji: '🏫', cor: '#044a1e' },
+                { num: acoes.length, label: 'Ações nas Secretarias', emoji: '🏛️', cor: '#00609a' },
+                { num: pesquisas.filter(p => p.status === 'enviado').length, label: 'Enviadas', emoji: '✅', cor: '#12723a' },
               ].map((s, i) => (
                 <div key={i} className="card">
                   <div className="card-body" style={{ textAlign: 'center' }}>
@@ -143,7 +143,7 @@ export default function PortalAgentePage() {
               <button onClick={() => setAba('nova-pesquisa')} style={{ background: 'var(--verde)', color: 'white', border: 'none', borderRadius: 12, padding: 24, textAlign: 'center', cursor: 'pointer', fontSize: 16, fontWeight: 800 }}>
                 🏫 Registrar Pesquisa em Escola
               </button>
-              <button onClick={() => setAba('nova-acao')} style={{ background: '#01579B', color: 'white', border: 'none', borderRadius: 12, padding: 24, textAlign: 'center', cursor: 'pointer', fontSize: 16, fontWeight: 800 }}>
+              <button onClick={() => setAba('nova-acao')} style={{ background: '#00609a', color: 'white', border: 'none', borderRadius: 12, padding: 24, textAlign: 'center', cursor: 'pointer', fontSize: 16, fontWeight: 800 }}>
                 🏛️ Registrar Ação em Secretaria
               </button>
             </div>
@@ -165,9 +165,9 @@ export default function PortalAgentePage() {
                       <div>
                         <div style={{ fontSize: 16, fontWeight: 800, color: 'var(--verde)', marginBottom: 4 }}>{p.escola_nome}</div>
                         <div style={{ fontSize: 13, color: 'var(--texto-claro)' }}>📍 {p.municipio} · 📅 {new Date(p.data_visita).toLocaleDateString('pt-BR')}</div>
-                        {p.observacoes && <p style={{ fontSize: 13, color: '#424242', marginTop: 8, lineHeight: 1.5 }}>{p.observacoes}</p>}
+                        {p.observacoes && <p style={{ fontSize: 13, color: '#2f3a33', marginTop: 8, lineHeight: 1.5 }}>{p.observacoes}</p>}
                       </div>
-                      <span style={{ background: '#E8F5E9', color: '#1B5E20', padding: '4px 10px', borderRadius: 20, fontSize: 11, fontWeight: 700 }}>{p.status}</span>
+                      <span style={{ background: '#e4ece5', color: '#044a1e', padding: '4px 10px', borderRadius: 20, fontSize: 11, fontWeight: 700 }}>{p.status}</span>
                     </div>
                   </div>
                 </div>
@@ -180,17 +180,17 @@ export default function PortalAgentePage() {
         {aba === 'acoes' && (
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-              <h2 style={{ fontSize: 20, fontWeight: 800, color: '#01579B' }}>🏛️ Ações nas Secretarias</h2>
-              <button onClick={() => setAba('nova-acao')} style={{ background: '#01579B', color: 'white', border: 'none', borderRadius: 8, padding: '8px 16px', cursor: 'pointer', fontWeight: 700 }}>+ Nova</button>
+              <h2 style={{ fontSize: 20, fontWeight: 800, color: '#00609a' }}>🏛️ Ações nas Secretarias</h2>
+              <button onClick={() => setAba('nova-acao')} style={{ background: '#00609a', color: 'white', border: 'none', borderRadius: 8, padding: '8px 16px', cursor: 'pointer', fontWeight: 700 }}>+ Nova</button>
             </div>
             {acoes.length === 0 ? <p style={{ color: 'var(--texto-claro)', textAlign: 'center', padding: 40 }}>Nenhuma ação registrada ainda.</p> : (
               acoes.map(a => (
                 <div key={a.id} className="card" style={{ marginBottom: 12 }}>
                   <div className="card-body">
-                    <div style={{ fontSize: 16, fontWeight: 800, color: '#01579B', marginBottom: 4 }}>📍 {a.municipio}</div>
+                    <div style={{ fontSize: 16, fontWeight: 800, color: '#00609a', marginBottom: 4 }}>📍 {a.municipio}</div>
                     <div style={{ fontSize: 13, color: 'var(--texto-claro)', marginBottom: 8 }}>📅 {new Date(a.data_acao).toLocaleDateString('pt-BR')}</div>
-                    {a.descricao && <p style={{ fontSize: 13, color: '#424242', lineHeight: 1.5, marginBottom: 8 }}>{a.descricao}</p>}
-                    {a.documento_nome && <a href={a.documento_url} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: '#01579B', fontWeight: 700 }}>📄 {a.documento_nome}</a>}
+                    {a.descricao && <p style={{ fontSize: 13, color: '#2f3a33', lineHeight: 1.5, marginBottom: 8 }}>{a.descricao}</p>}
+                    {a.documento_nome && <a href={a.documento_url} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: '#00609a', fontWeight: 700 }}>📄 {a.documento_nome}</a>}
                   </div>
                 </div>
               ))
@@ -221,8 +221,8 @@ export default function PortalAgentePage() {
                 <label style={labelStyle}>Observações e dados coletados</label>
                 <textarea style={{ ...inputStyle, minHeight: 120, resize: 'vertical' }} value={formPesquisa.observacoes} onChange={e => setFormPesquisa(f => ({ ...f, observacoes: e.target.value }))} placeholder="Descreva o que foi observado e coletado na visita..." />
               </div>
-              <div style={{ background: '#FFF8E1', border: '1px solid #FFE082', borderRadius: 8, padding: 12, marginBottom: 20, fontSize: 13, color: '#E65100' }}>
-                📋 <strong>Formulário padrão em breve</strong> — O formulário padronizado de pesquisa será disponibilizado pelo CREC-MA em breve.
+              <div style={{ background: '#fff7d6', border: '1px solid #f3d77a', borderRadius: 8, padding: 12, marginBottom: 20, fontSize: 13, color: '#87451d' }}>
+                📋 <strong>Formulário padrão em breve</strong> — O formulário padronizado de pesquisa será disponibilizado pelo CREDOC-MA em breve.
               </div>
               <button type="submit" disabled={salvando} style={{ width: '100%', background: 'var(--verde)', color: 'white', border: 'none', borderRadius: 10, padding: 14, fontSize: 15, fontWeight: 800, cursor: 'pointer' }}>
                 {salvando ? '⏳ Salvando...' : '✅ Registrar Pesquisa'}
@@ -234,7 +234,7 @@ export default function PortalAgentePage() {
         {/* NOVA AÇÃO */}
         {aba === 'nova-acao' && (
           <div style={{ maxWidth: 600 }}>
-            <h2 style={{ fontSize: 20, fontWeight: 800, color: '#01579B', marginBottom: 24 }}>🏛️ Nova Ação em Secretaria</h2>
+            <h2 style={{ fontSize: 20, fontWeight: 800, color: '#00609a', marginBottom: 24 }}>🏛️ Nova Ação em Secretaria</h2>
             <form onSubmit={salvarAcao} className="card" style={{ padding: 28 }}>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
                 <div>
@@ -255,7 +255,7 @@ export default function PortalAgentePage() {
                 <input type="file" accept=".doc,.docx,.pdf" onChange={e => setArquivo(e.target.files?.[0] || null)} style={{ ...inputStyle, padding: 8 }} />
                 {arquivo && <div style={{ fontSize: 12, color: 'var(--verde)', marginTop: 6 }}>📄 {arquivo.name}</div>}
               </div>
-              <button type="submit" disabled={salvando} style={{ width: '100%', background: '#01579B', color: 'white', border: 'none', borderRadius: 10, padding: 14, fontSize: 15, fontWeight: 800, cursor: 'pointer' }}>
+              <button type="submit" disabled={salvando} style={{ width: '100%', background: '#00609a', color: 'white', border: 'none', borderRadius: 10, padding: 14, fontSize: 15, fontWeight: 800, cursor: 'pointer' }}>
                 {salvando ? '⏳ Salvando...' : '✅ Registrar Ação'}
               </button>
             </form>
@@ -266,5 +266,5 @@ export default function PortalAgentePage() {
   );
 }
 
-const labelStyle: React.CSSProperties = { display: 'block', fontSize: 13, fontWeight: 700, color: '#424242', marginBottom: 6 };
-const inputStyle: React.CSSProperties = { width: '100%', border: '1px solid #E0E0E0', borderRadius: 8, padding: '10px 12px', fontSize: 14, outline: 'none', boxSizing: 'border-box' };
+const labelStyle: React.CSSProperties = { display: 'block', fontSize: 13, fontWeight: 700, color: '#2f3a33', marginBottom: 6 };
+const inputStyle: React.CSSProperties = { width: '100%', border: '1px solid #dfe5dc', borderRadius: 8, padding: '10px 12px', fontSize: 14, outline: 'none', boxSizing: 'border-box' };

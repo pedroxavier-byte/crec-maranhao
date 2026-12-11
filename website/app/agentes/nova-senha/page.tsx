@@ -79,7 +79,7 @@ export default function NovaSenhaPage() {
         <p style={{ fontSize: 15, color: 'var(--texto-claro)', lineHeight: 1.7, marginBottom: 28 }}>
           Sua nova senha foi salva. Agora você pode fazer login normalmente no Portal dos Agentes.
         </p>
-        <div style={{ background: '#E8F5E9', border: '1px solid #A5D6A7', borderRadius: 10, padding: 16, marginBottom: 28, fontSize: 13, color: '#2E7D32' }}>
+        <div style={{ background: '#e4ece5', border: '1px solid #9cc8a9', borderRadius: 10, padding: 16, marginBottom: 28, fontSize: 13, color: '#12723a' }}>
           🔒 Dica: guarde sua senha em local seguro e não a compartilhe com ninguém.
         </div>
         <a href="/agentes/login" className="btn btn-verde" style={{ display: 'inline-block', background: 'var(--verde)', color: 'white', padding: '14px 32px', borderRadius: 10, fontWeight: 800, fontSize: 15, textDecoration: 'none' }}>
@@ -94,13 +94,13 @@ export default function NovaSenhaPage() {
     return (
       <div className="content-area" style={{ maxWidth: 500, textAlign: 'center', paddingTop: 60 }}>
         <div style={{ fontSize: 72, marginBottom: 20 }}>⏰</div>
-        <h2 style={{ fontSize: 22, fontWeight: 800, color: '#C62828', marginBottom: 12 }}>
+        <h2 style={{ fontSize: 22, fontWeight: 800, color: '#d02318', marginBottom: 12 }}>
           Link expirado ou inválido
         </h2>
         <p style={{ fontSize: 15, color: 'var(--texto-claro)', lineHeight: 1.7, marginBottom: 24 }}>
           O link de recuperação expirou ou já foi utilizado. Links de recuperação são válidos por <strong>1 hora</strong>.
         </p>
-        <div style={{ background: '#FFF8E1', border: '1px solid #FFE082', borderRadius: 10, padding: 16, marginBottom: 28, fontSize: 13, color: '#E65100', textAlign: 'left' }}>
+        <div style={{ background: '#fff7d6', border: '1px solid #f3d77a', borderRadius: 10, padding: 16, marginBottom: 28, fontSize: 13, color: '#87451d', textAlign: 'left' }}>
           <p style={{ fontWeight: 700, marginBottom: 8 }}>💡 O que fazer:</p>
           <ol style={{ margin: 0, paddingLeft: 18, lineHeight: 2 }}>
             <li>Solicite um novo link de recuperação</li>
@@ -132,7 +132,7 @@ export default function NovaSenhaPage() {
         <p style={{ fontSize: 14, color: 'var(--texto-claro)', lineHeight: 1.7 }}>
           Aguarde um momento enquanto validamos seu acesso.
         </p>
-        <p style={{ fontSize: 13, color: '#9E9E9E', marginTop: 20 }}>
+        <p style={{ fontSize: 13, color: '#7b877f', marginTop: 20 }}>
           Se demorar muito, o link pode ter expirado.{' '}
           <a href="/agentes/recuperar-senha" style={{ color: 'var(--verde)', fontWeight: 700 }}>
             Solicitar novo link
@@ -147,13 +147,13 @@ export default function NovaSenhaPage() {
     <>
       <div style={{ background: 'var(--verde)', padding: '40px 24px', textAlign: 'center', color: 'white' }}>
         <h1 style={{ fontSize: 24, fontWeight: 900, marginBottom: 8 }}>🔑 Criar Nova Senha</h1>
-        <p style={{ opacity: 0.85, fontSize: 14 }}>Agente Territorial — CREC-MA</p>
+        <p style={{ opacity: 0.85, fontSize: 14 }}>Agente Territorial — CREDOC-MA</p>
       </div>
 
       <div className="content-area" style={{ maxWidth: 480 }}>
 
         {/* Dicas de senha */}
-        <div style={{ background: '#E8F5E9', border: '1px solid #A5D6A7', borderRadius: 12, padding: 16, marginBottom: 24, fontSize: 13, color: '#2E7D32' }}>
+        <div style={{ background: '#e4ece5', border: '1px solid #9cc8a9', borderRadius: 12, padding: 16, marginBottom: 24, fontSize: 13, color: '#12723a' }}>
           <p style={{ fontWeight: 700, marginBottom: 8 }}>🔒 Dicas para uma senha segura:</p>
           <ul style={{ margin: 0, paddingLeft: 18, lineHeight: 1.9 }}>
             <li>Mínimo de <strong>6 caracteres</strong></li>
@@ -202,23 +202,23 @@ export default function NovaSenhaPage() {
                     <div key={n} style={{
                       flex: 1, height: 4, borderRadius: 2,
                       background: senha.length >= n * 2
-                        ? (senha.length >= 8 ? '#2E7D32' : senha.length >= 6 ? '#F9A825' : '#E53935')
-                        : '#E0E0E0'
+                        ? (senha.length >= 8 ? '#12723a' : senha.length >= 6 ? '#fdab01' : '#d02318')
+                        : '#dfe5dc'
                     }} />
                   ))}
                 </div>
-                <p style={{ fontSize: 11, color: '#757575', margin: 0 }}>
+                <p style={{ fontSize: 11, color: '#4d5b52', margin: 0 }}>
                   {senha.length < 6 ? '⚠️ Senha muito curta' : senha.length < 8 ? '👍 Senha aceitável' : '✅ Senha forte'}
                 </p>
               </div>
             )}
 
             {erro && (
-              <div style={{ background: '#FFEBEE', border: '1px solid #FFCDD2', borderRadius: 8, padding: 14, marginBottom: 16, color: '#C62828', fontSize: 14 }}>
+              <div style={{ background: '#fbe4e2', border: '1px solid #f3b9b4', borderRadius: 8, padding: 14, marginBottom: 16, color: '#d02318', fontSize: 14 }}>
                 ⚠️ {erro}
                 {status === 'error' && (
                   <div style={{ marginTop: 8 }}>
-                    <a href="/agentes/recuperar-senha" style={{ color: '#C62828', fontWeight: 700, fontSize: 13 }}>
+                    <a href="/agentes/recuperar-senha" style={{ color: '#d02318', fontWeight: 700, fontSize: 13 }}>
                       → Solicitar novo link de recuperação
                     </a>
                   </div>
@@ -240,5 +240,5 @@ export default function NovaSenhaPage() {
   );
 }
 
-const labelStyle: React.CSSProperties = { display: 'block', fontSize: 13, fontWeight: 700, color: '#424242', marginBottom: 6 };
-const inputStyle: React.CSSProperties = { width: '100%', border: '1px solid #E0E0E0', borderRadius: 8, padding: '10px 12px', fontSize: 14, outline: 'none', boxSizing: 'border-box' };
+const labelStyle: React.CSSProperties = { display: 'block', fontSize: 13, fontWeight: 700, color: '#2f3a33', marginBottom: 6 };
+const inputStyle: React.CSSProperties = { width: '100%', border: '1px solid #dfe5dc', borderRadius: 8, padding: '10px 12px', fontSize: 14, outline: 'none', boxSizing: 'border-box' };

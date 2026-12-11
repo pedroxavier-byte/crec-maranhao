@@ -123,7 +123,7 @@ export default function CadastroAgentePage() {
           Cadastro enviado com sucesso!
         </h2>
         <p style={{ fontSize: 15, color: 'var(--texto-claro)', lineHeight: 1.6, marginBottom: 24 }}>
-          Seu cadastro foi recebido e está <strong>aguardando aprovação</strong> do administrador do CREC-MA.
+          Seu cadastro foi recebido e está <strong>aguardando aprovação</strong> do administrador do CREDOC-MA.
           Você receberá um email quando sua conta for aprovada.
         </p>
         <a href="/agentes" className="btn btn-verde">Voltar ao Portal</a>
@@ -135,7 +135,7 @@ export default function CadastroAgentePage() {
     <>
       <div style={{ background: 'var(--verde)', padding: '40px 24px', textAlign: 'center', color: 'white' }}>
         <h1 style={{ fontSize: 26, fontWeight: 900, marginBottom: 8 }}>📝 Solicitação de Cadastro</h1>
-        <p style={{ opacity: 0.85, fontSize: 14 }}>Agente Territorial — CREC-MA</p>
+        <p style={{ opacity: 0.85, fontSize: 14 }}>Agente Territorial — CREDOC-MA</p>
       </div>
 
       <div className="content-area" style={{ maxWidth: 700 }}>
@@ -200,7 +200,7 @@ export default function CadastroAgentePage() {
           </div>
 
           {erro && (
-            <div style={{ background: '#FFEBEE', border: '1px solid #FFCDD2', borderRadius: 8, padding: 14, marginBottom: 16, color: '#C62828', fontSize: 14 }}>
+            <div style={{ background: '#fbe4e2', border: '1px solid #f3b9b4', borderRadius: 8, padding: 14, marginBottom: 16, color: '#d02318', fontSize: 14 }}>
               ⚠️ {erro}
             </div>
           )}
@@ -217,5 +217,5 @@ export default function CadastroAgentePage() {
   );
 }
 
-const labelStyle: React.CSSProperties = { display: 'block', fontSize: 13, fontWeight: 700, color: '#424242', marginBottom: 6 };
-const inputStyle: React.CSSProperties = { width: '100%', border: '1px solid #E0E0E0', borderRadius: 8, padding: '10px 12px', fontSize: 14, outline: 'none', boxSizing: 'border-box' };
+const labelStyle: React.CSSProperties = { display: 'block', fontSize: 13, fontWeight: 700, color: '#2f3a33', marginBottom: 6 };
+const inputStyle: React.CSSProperties = { width: '100%', border: '1px solid #dfe5dc', borderRadius: 8, padding: '10px 12px', fontSize: 14, outline: 'none', boxSizing: 'border-box' };

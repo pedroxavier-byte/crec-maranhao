@@ -20,11 +20,11 @@ const DIF_LABEL: Record<number, string> = {
   8: 'Povos Tradicionais',
 };
 const DIF_COR: Record<number, string> = {
-  0: '#2E7D32',
-  1: '#E65100',
-  2: '#BF360C',
-  3: '#4A148C',
-  8: '#01579B',
+  0: '#12723a',
+  1: '#87451d',
+  2: '#a8411a',
+  3: '#6b3615',
+  8: '#00609a',
 };
 
 const POR_PAGINA = 50;
@@ -144,7 +144,7 @@ export default function EscolasMunicipaisPage() {
           </div>
 
           {!carregando && (
-            <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid #EEEEEE', display: 'flex', gap: 24, flexWrap: 'wrap', fontSize: 13, color: 'var(--texto-claro)' }}>
+            <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid #ece8db', display: 'flex', gap: 24, flexWrap: 'wrap', fontSize: 13, color: 'var(--texto-claro)' }}>
               <span>🏫 <strong style={{ color: 'var(--verde)' }}>{filtradas.length.toLocaleString('pt-BR')}</strong> escolas encontradas</span>
               <span>👨‍🎓 <strong style={{ color: 'var(--verde)' }}>{totalMat.toLocaleString('pt-BR')}</strong> matrículas</span>
               <span>👩‍🏫 <strong style={{ color: 'var(--verde)' }}>{totalDoc.toLocaleString('pt-BR')}</strong> docentes</span>
@@ -198,7 +198,7 @@ export default function EscolasMunicipaisPage() {
                         <td style={{ fontSize: 12 }}>{etapas || '—'}</td>
                         <td style={{ fontWeight: 700, color: 'var(--verde)' }}>{e.mat.toLocaleString('pt-BR')}</td>
                         <td>{e.doc}</td>
-                        <td style={{ fontSize: 12, color: '#9E9E9E' }}>{e.c}</td>
+                        <td style={{ fontSize: 12, color: '#7b877f' }}>{e.c}</td>
                       </tr>
                     );
                   })}
@@ -245,6 +245,6 @@ export default function EscolasMunicipaisPage() {
   );
 }
 
-const labelStyle: React.CSSProperties = { display: 'block', fontSize: 13, fontWeight: 700, color: '#424242', marginBottom: 6 };
-const inputStyle: React.CSSProperties = { width: '100%', border: '1px solid #E0E0E0', borderRadius: 8, padding: '10px 12px', fontSize: 14, outline: 'none', boxSizing: 'border-box', background: 'white' };
+const labelStyle: React.CSSProperties = { display: 'block', fontSize: 13, fontWeight: 700, color: '#2f3a33', marginBottom: 6 };
+const inputStyle: React.CSSProperties = { width: '100%', border: '1px solid #dfe5dc', borderRadius: 8, padding: '10px 12px', fontSize: 14, outline: 'none', boxSizing: 'border-box', background: 'white' };
 const botaoPag: React.CSSProperties = { background: 'var(--verde)', color: 'white', border: 'none', borderRadius: 8, padding: '10px 20px', fontSize: 14, fontWeight: 700 };
