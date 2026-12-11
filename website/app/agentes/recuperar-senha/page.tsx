@@ -46,7 +46,7 @@ export default function RecuperarSenhaPage() {
           <p style={{ fontWeight: 800, color: '#044a1e', marginBottom: 12, fontSize: 14 }}>📋 O que fazer agora:</p>
           <ol style={{ margin: 0, paddingLeft: 20, fontSize: 14, color: '#12723a', lineHeight: 2.2 }}>
             <li>Abra o seu e-mail (<strong>{email}</strong>)</li>
-            <li>Procure a mensagem de <strong>"Recuperação de Senha — CREDOC-MA"</strong></li>
+            <li>Procure a mensagem de <strong>"Recuperação de Senha — CRECAF-MA"</strong></li>
             <li>Verifique também a pasta de <strong>Spam / Lixo eletrônico</strong></li>
             <li>Clique no botão <strong>"Redefinir minha senha"</strong> no e-mail</li>
             <li>Você será redirecionado para criar uma nova senha</li>
@@ -74,7 +74,7 @@ export default function RecuperarSenhaPage() {
     <>
       <div style={{ background: 'var(--verde)', padding: '40px 24px', textAlign: 'center', color: 'white' }}>
         <h1 style={{ fontSize: 24, fontWeight: 900, marginBottom: 8 }}>🔑 Recuperar Senha</h1>
-        <p style={{ opacity: 0.85, fontSize: 14 }}>Agente Territorial — CREDOC-MA</p>
+        <p style={{ opacity: 0.85, fontSize: 14 }}>Agente Territorial — CRECAF-MA</p>
       </div>
 
       <div className="content-area" style={{ maxWidth: 480 }}>
@@ -137,7 +137,7 @@ export default function RecuperarSenhaPage() {
         {/* Dica de suporte */}
         <div style={{ textAlign: 'center', marginTop: 16, padding: '12px 16px', background: '#fff7d6', borderRadius: 10, border: '1px solid #f3d77a' }}>
           <p style={{ fontSize: 12, color: '#87451d', margin: 0 }}>
-            ❓ Não lembra o e-mail cadastrado? Entre em contato com o administrador do CREDOC-MA.
+            ❓ Não lembra o e-mail cadastrado? Entre em contato com o administrador do CRECAF-MA.
           </p>
         </div>
       </div>

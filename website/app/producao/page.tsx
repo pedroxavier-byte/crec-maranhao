@@ -2,7 +2,7 @@ import { materiaisMock } from '@data/materiais';
 import { Cabeca, ArteLogo } from '../components/Marca';
 import Acervo from './Acervo';
 
-export const metadata = { title: 'Produção científica · CREDOC-MA' };
+export const metadata = { title: 'Produção científica · CRECAF-MA' };
 
 const comLink = materiaisMock.filter(m => m.url);
 
@@ -44,7 +44,7 @@ export default function ProducaoPage() {
               <div>
                 <div className="rotulo">Rede de pesquisa</div>
                 <h2>Pesquisadoras e pesquisadores</h2>
-                <p>Docentes, estudantes de pós-graduação e integrantes de movimentos sociais que pesquisam a Educação do Campo no Maranhão podem se cadastrar na rede do CREDOC-MA.</p>
+                <p>Docentes, estudantes de pós-graduação e integrantes de movimentos sociais que pesquisam a Educação do Campo no Maranhão podem se cadastrar na rede do CRECAF-MA.</p>
                 <div style={{ display: 'flex', gap: 10, marginTop: 14, flexWrap: 'wrap' }}>
                   <a href="/pesquisadores/cadastro" className="btn btn-verde">Cadastrar-se</a>
                   <a href="/pesquisadores" className="btn btn-claro">Saiba mais</a>

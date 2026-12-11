@@ -1,7 +1,7 @@
 import { materiaisMock } from '@data/materiais';
 import { Cabeca, Ornamento, ArteLogo } from '../components/Marca';
 
-export const metadata = { title: 'Práticas educativas · CREDOC-MA' };
+export const metadata = { title: 'Práticas educativas · CRECAF-MA' };
 
 const EIXOS = [
   { titulo: 'Pedagogia da Alternância', cor: '#1d974e', texto: 'Organização do tempo formativo entre Tempo Escola e Tempo Comunidade, articulando estudo, trabalho e vida no território.', area: 'pedagogia_alternancia' },
@@ -56,7 +56,7 @@ export default function PraticasPage() {
               <p style={{ marginTop: 8, maxWidth: 720 }}>
                 Envie um relato curto, com fotos e, se houver, planos de aula ou materiais produzidos. Agentes territoriais, professoras, professores e gestores podem enviar.
               </p>
-              <a href="mailto:credoc@ufma.br?subject=Pr%C3%A1tica%20educativa%20para%20o%20site%20do%20CREDOC" className="btn btn-sol" style={{ marginTop: 18 }}>Enviar para credoc@ufma.br</a>
+              <a href="mailto:credoc@ufma.br?subject=Pr%C3%A1tica%20educativa%20para%20o%20site%20do%20CRECAF" className="btn btn-sol" style={{ marginTop: 18 }}>Enviar para credoc@ufma.br</a>
             </div>
           </div>
         </section>

@@ -2,7 +2,7 @@ import { noticiasMock } from '@data/noticias';
 import { Cabeca, ArteLogo } from '../components/Marca';
 import { IconeMegafone, IconePessoas, IconeFolha, IconeDoc, IconeLivro, IconeMapa } from '../components/Icones';
 
-export const metadata = { title: 'Ações no estado · CREDOC-MA' };
+export const metadata = { title: 'Ações no estado · CRECAF-MA' };
 
 const FRENTES = [
   { href: '/noticias', titulo: 'Notícias e editais', texto: 'Editais, resultados, eventos e comunicados do Centro de Referência.', icone: <IconeMegafone />, fundo: '#fbe4e2' },

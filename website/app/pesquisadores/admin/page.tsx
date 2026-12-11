@@ -56,7 +56,7 @@ function gerarExcel(dados: Pesquisador[]) {
    <Interior ss:Color="#fbe4e2" ss:Pattern="Solid"/>
   </Style>
  </Styles>
- <Worksheet ss:Name="Pesquisadores CREDOC-MA">
+ <Worksheet ss:Name="Pesquisadores CRECAF-MA">
   <Table>
    <Column ss:Width="180"/>
    <Column ss:Width="200"/>
@@ -141,7 +141,7 @@ export default function AdminPesquisadoresPage() {
       <>
         <div style={{ background: '#00609a', padding: '40px 24px', textAlign: 'center', color: 'white' }}>
           <h1 style={{ fontSize: 24, fontWeight: 900 }}>🛡️ Administração — Pesquisadores</h1>
-          <p style={{ opacity: 0.85, fontSize: 14, marginTop: 8 }}>CREDOC-MA — Acesso restrito</p>
+          <p style={{ opacity: 0.85, fontSize: 14, marginTop: 8 }}>CRECAF-MA — Acesso restrito</p>
         </div>
         <div className="content-area" style={{ maxWidth: 400 }}>
           <div className="card" style={{ padding: 32 }}>
@@ -173,7 +173,7 @@ export default function AdminPesquisadoresPage() {
       {/* CABEÇALHO */}
       <div style={{ background: '#00609a', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
         <div>
-          <div style={{ color: 'rgba(255,255,255,0.75)', fontSize: 12 }}>Painel Administrativo — CREDOC-MA</div>
+          <div style={{ color: 'rgba(255,255,255,0.75)', fontSize: 12 }}>Painel Administrativo — CRECAF-MA</div>
           <div style={{ color: 'white', fontSize: 18, fontWeight: 900 }}>🔬 Gestão de Pesquisadores</div>
         </div>
         <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>

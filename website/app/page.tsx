@@ -67,7 +67,7 @@ export default function Home() {
               <div>
                 <h2>O que é o Centro de Referência</h2>
                 <p>
-                  O CREDOC-MA é o Centro de Referência de Educação do Campo, das Águas e das Florestas do Maranhão, sediado na UFMA, Campus Bacabal, no âmbito do Novo PRONACAMPO. Acompanha a formação dos Agentes de Governança Territorial e articula universidade, redes de ensino e movimentos sociais em torno das escolas do campo.
+                  O CRECAF-MA é o Centro de Referência de Educação do Campo, das Águas e das Florestas do Maranhão, sediado na UFMA, Campus Bacabal, no âmbito do Novo PRONACAMPO. Acompanha a formação dos Agentes de Governança Territorial e articula universidade, redes de ensino e movimentos sociais em torno das escolas do campo.
                 </p>
               </div>
             </div>
@@ -181,7 +181,7 @@ export default function Home() {
                 <a href="/agentes" className="btn btn-outline">Quadro dos agentes</a>
               </div>
             </div>
-            <img src="/marca/credoc-emblema.webp" alt="" style={{ width: 200, background: 'rgba(255,255,255,0.95)', borderRadius: 24, padding: 14 }} className="fopec-emblema-img" />
+            <img src="/marca/crecaf-emblema.webp" alt="" style={{ width: 200, background: 'rgba(255,255,255,0.95)', borderRadius: 24, padding: 14 }} className="fopec-emblema-img" />
           </div>
         </section>
       </div>

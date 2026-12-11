@@ -123,7 +123,7 @@ export default function CadastroAgentePage() {
           Cadastro enviado com sucesso!
         </h2>
         <p style={{ fontSize: 15, color: 'var(--texto-claro)', lineHeight: 1.6, marginBottom: 24 }}>
-          Seu cadastro foi recebido e está <strong>aguardando aprovação</strong> do administrador do CREDOC-MA.
+          Seu cadastro foi recebido e está <strong>aguardando aprovação</strong> do administrador do CRECAF-MA.
           Você receberá um email quando sua conta for aprovada.
         </p>
         <a href="/agentes" className="btn btn-verde">Voltar ao Portal</a>
@@ -135,7 +135,7 @@ export default function CadastroAgentePage() {
     <>
       <div style={{ background: 'var(--verde)', padding: '40px 24px', textAlign: 'center', color: 'white' }}>
         <h1 style={{ fontSize: 26, fontWeight: 900, marginBottom: 8 }}>📝 Solicitação de Cadastro</h1>
-        <p style={{ opacity: 0.85, fontSize: 14 }}>Agente Territorial — CREDOC-MA</p>
+        <p style={{ opacity: 0.85, fontSize: 14 }}>Agente Territorial — CRECAF-MA</p>
       </div>
 
       <div className="content-area" style={{ maxWidth: 700 }}>

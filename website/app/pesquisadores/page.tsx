@@ -41,9 +41,9 @@ export default function PesquisadoresPage() {
           <h3 style={{ fontSize: 18, fontWeight: 800, color: '#00609a', marginBottom: 12 }}>ℹ️ Como funciona o cadastro?</h3>
           <ol style={{ fontSize: 14, color: '#2f3a33', lineHeight: 2, paddingLeft: 20, margin: 0 }}>
             <li>Clique em <strong>"Solicitar Cadastro"</strong> e preencha seus dados</li>
-            <li>Aguarde a <strong>aprovação do administrador</strong> do CREDOC-MA</li>
+            <li>Aguarde a <strong>aprovação do administrador</strong> do CRECAF-MA</li>
             <li>Você será notificado sobre o status do seu cadastro</li>
-            <li>Após aprovação, seu perfil estará ativo na base de pesquisadores do CREDOC-MA</li>
+            <li>Após aprovação, seu perfil estará ativo na base de pesquisadores do CRECAF-MA</li>
           </ol>
         </div>
       </div>

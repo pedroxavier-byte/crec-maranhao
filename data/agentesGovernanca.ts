@@ -1,10 +1,10 @@
 // Relação dos Agentes de Governança Territorial (AGT) do Novo PRONACAMPO no Maranhão.
-// Fonte: relação do CREDOC-MA de 30/09/2026, atualizada pelo Ofício nº 31/2026 (SUPMODE/SEDUC-MA, 09/12/2026).
+// Fonte: relação do CRECAF-MA de 30/09/2026, atualizada pelo Ofício nº 31/2026 (SUPMODE/SEDUC-MA, 09/12/2026).
 
 export type AgenteGT = { nome: string; municipio: string };
 export type UreAgentes = { ure: string; agentes: AgenteGT[]; municipios: string[] };
 
-export const FONTE_AGENTES = 'Relação dos Agentes de Governança Territorial do CREDOC-MA (30/09/2026), atualizada conforme o Ofício nº 31/2026, SUPMODE/SEDUC-MA, de 09/12/2026. Malha municipal: IBGE.';
+export const FONTE_AGENTES = 'Relação dos Agentes de Governança Territorial do CRECAF-MA (30/09/2026), atualizada conforme o Ofício nº 31/2026, SUPMODE/SEDUC-MA, de 09/12/2026. Malha municipal: IBGE.';
 
 export const AGENTE_ESTADUAL = 'Jocenilson M. Costa';
 

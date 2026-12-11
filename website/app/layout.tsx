@@ -2,18 +2,18 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Cabecalho from './components/Cabecalho';
 import { ABAS } from './components/abas';
-import { Chevrons, FaixaTricolor } from './components/Marca';
+import { Chevrons, FaixaTricolor, MarcaCrecaf } from './components/Marca';
 
 export const metadata: Metadata = {
-  title: 'CREDOC-MA · Centro de Referência de Educação do Campo, das Águas e das Florestas do Maranhão',
+  title: 'CRECAF-MA · Centro de Referência de Educação do Campo, das Águas e das Florestas do Maranhão',
   description: 'Indicadores, mapas, práticas educativas e produção científica sobre a Educação do Campo, das Águas e das Florestas no Maranhão. Agentes de Governança Territorial do Novo PRONACAMPO.',
-  keywords: 'educação do campo, maranhão, quilombola, indígena, CREDOC, Novo PRONACAMPO, agentes de governança territorial, UFMA',
+  keywords: 'educação do campo, maranhão, quilombola, indígena, CRECAF, Novo PRONACAMPO, agentes de governança territorial, UFMA',
   openGraph: {
-    title: 'CREDOC-MA',
+    title: 'CRECAF-MA',
     description: 'Centro de Referência de Educação do Campo, das Águas e das Florestas do Maranhão',
-    images: ['/marca/credoc-logo.png'],
+    images: ['/marca/crecaf-emblema.png'],
   },
-  icons: { icon: '/marca/credoc-emblema.webp' },
+  icons: { icon: '/marca/crecaf-emblema.webp' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -33,7 +33,7 @@ function Rodape() {
     <>
       <section className="parceiros" aria-label="Realização e parceiros">
         <div className="parceiros-inner">
-          <img src="/marca/credoc-logo.webp" alt="CREDOC-MA" style={{ height: 96 }} />
+          <MarcaCrecaf tamanho="p" />
           <span className="sep" />
           <img src="/marca/ufma.png" alt="Universidade Federal do Maranhão" />
           <span className="sep" />
@@ -47,9 +47,9 @@ function Rodape() {
         <div className="footer-inner">
           <div>
             <div className="footer-marca">
-              <img src="/marca/credoc-emblema.webp" alt="" />
+              <img src="/marca/crecaf-emblema.webp" alt="" />
               <div>
-                <strong>CREDOC-MA</strong>
+                <strong>CRECAF-MA</strong>
                 <span style={{ fontSize: 13 }}>Centro de Referência de Educação do Campo, das Águas e das Florestas do Maranhão</span>
               </div>
             </div>
@@ -92,7 +92,7 @@ function Rodape() {
           </div>
         </div>
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} CREDOC-MA · Bacabal, Maranhão</p>
+          <p>© {new Date().getFullYear()} CRECAF-MA · Bacabal, Maranhão</p>
           <p>Educação do Campo, das Águas e das Florestas</p>
         </div>
       </footer>

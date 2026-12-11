@@ -2,7 +2,7 @@ import { URES_AGENTES, TOTAL_AGENTES, MUNICIPIOS_COM_AGENTE, FONTE_AGENTES, AGEN
 import { Cabeca, Ornamento, ArteLogo } from '../components/Marca';
 import { IconeEscola, IconeMegafone, IconeGrafico } from '../components/Icones';
 
-export const metadata = { title: 'Agentes do Novo Pronacampo · CREDOC-MA' };
+export const metadata = { title: 'Agentes do Novo Pronacampo · CRECAF-MA' };
 
 const ures = [...URES_AGENTES].sort((a, b) => a.ure.localeCompare(b.ure, 'pt-BR'));
 
@@ -91,7 +91,7 @@ export default function AgentesPage() {
             ))}
           </div>
           <div className="aviso" style={{ marginTop: 22 }}>
-            <strong>Como funciona o acesso.</strong> Solicite o cadastro, aguarde a aprovação da coordenação do CREDOC-MA e, depois do e-mail de confirmação, entre com e-mail e senha no Portal do Agente.
+            <strong>Como funciona o acesso.</strong> Solicite o cadastro, aguarde a aprovação da coordenação do CRECAF-MA e, depois do e-mail de confirmação, entre com e-mail e senha no Portal do Agente.
           </div>
           <p style={{ fontSize: 13, color: 'var(--texto-suave)', marginTop: 18 }}>
             Seleção coordenada pela SEDUC-MA em observância à Portaria MEC nº 538, de 24 de julho de 2025, que institui a Política Nacional de Educação do Campo, das Águas e das Florestas (Novo PRONACAMPO).

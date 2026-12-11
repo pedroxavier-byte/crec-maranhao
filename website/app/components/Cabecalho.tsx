@@ -39,8 +39,8 @@ export default function Cabecalho() {
   const [contraste, setContraste] = useState(false);
 
   useEffect(() => {
-    setFonte(Number(lerPref('credoc-fonte') || 0));
-    setContraste(lerPref('credoc-contraste') === '1');
+    setFonte(Number(lerPref('crecaf-fonte') || 0));
+    setContraste(lerPref('crecaf-contraste') === '1');
   }, []);
   useEffect(() => {
     const h = document.documentElement;
@@ -52,10 +52,10 @@ export default function Cabecalho() {
 
   const mudarFonte = (d: number) => {
     const n = Math.max(0, Math.min(2, fonte + d));
-    setFonte(n); gravarPref('credoc-fonte', String(n));
+    setFonte(n); gravarPref('crecaf-fonte', String(n));
   };
   const alternarContraste = () => {
-    const n = !contraste; setContraste(n); gravarPref('credoc-contraste', n ? '1' : '0');
+    const n = !contraste; setContraste(n); gravarPref('crecaf-contraste', n ? '1' : '0');
   };
 
   return (
@@ -77,10 +77,10 @@ export default function Cabecalho() {
       </div>
       <header className="header">
         <div className="header-inner">
-          <a href="/" className="marca" aria-label="CREDOC, página inicial">
-            <img src="/marca/credoc-emblema.webp" alt="" width={66} height={44} />
+          <a href="/" className="marca" aria-label="CRECAF, página inicial">
+            <img src="/marca/crecaf-emblema.webp" alt="" width={66} height={44} />
             <div>
-              <div className="marca-sigla">CREDOC</div>
+              <div className="marca-sigla">CRECAF</div>
               <div className="marca-nome">Centro de Referência de Educação do Campo, das Águas e das Florestas do Maranhão</div>
             </div>
           </a>

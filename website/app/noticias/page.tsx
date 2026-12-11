@@ -12,7 +12,7 @@ export default function NoticiasPage() {
     <>
       <div className="page-header">
         <h1>📰 Notícias & Eventos</h1>
-        <p>{noticiasMock.length} publicações do CREDOC-MA e parceiros</p>
+        <p>{noticiasMock.length} publicações do CRECAF-MA e parceiros</p>
       </div>
       <div className="content-area">
         <div className="grade-2">

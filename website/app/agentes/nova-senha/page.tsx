@@ -147,7 +147,7 @@ export default function NovaSenhaPage() {
     <>
       <div style={{ background: 'var(--verde)', padding: '40px 24px', textAlign: 'center', color: 'white' }}>
         <h1 style={{ fontSize: 24, fontWeight: 900, marginBottom: 8 }}>🔑 Criar Nova Senha</h1>
-        <p style={{ opacity: 0.85, fontSize: 14 }}>Agente Territorial — CREDOC-MA</p>
+        <p style={{ opacity: 0.85, fontSize: 14 }}>Agente Territorial — CRECAF-MA</p>
       </div>
 
       <div className="content-area" style={{ maxWidth: 480 }}>

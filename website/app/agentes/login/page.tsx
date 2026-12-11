@@ -36,7 +36,7 @@ export default function LoginAgentePage() {
       }
 
       if (agente.status === 'rejeitado') {
-        setErro('Seu cadastro foi rejeitado. Entre em contato com o CREDOC-MA.');
+        setErro('Seu cadastro foi rejeitado. Entre em contato com o CRECAF-MA.');
         setStatus('error');
         return;
       }
@@ -52,7 +52,7 @@ export default function LoginAgentePage() {
     <>
       <div style={{ background: 'var(--verde)', padding: '40px 24px', textAlign: 'center', color: 'white' }}>
         <h1 style={{ fontSize: 26, fontWeight: 900, marginBottom: 8 }}>🔐 Entrar no Portal</h1>
-        <p style={{ opacity: 0.85, fontSize: 14 }}>Agente Territorial — CREDOC-MA</p>
+        <p style={{ opacity: 0.85, fontSize: 14 }}>Agente Territorial — CRECAF-MA</p>
       </div>
 
       <div className="content-area" style={{ maxWidth: 440 }}>

@@ -44,7 +44,7 @@ export default function CadastroPesquisadorPage() {
           Cadastro enviado com sucesso!
         </h2>
         <p style={{ fontSize: 15, color: 'var(--texto-claro)', lineHeight: 1.6, marginBottom: 24 }}>
-          Seu cadastro foi recebido e está <strong>aguardando aprovação</strong> do administrador do CREDOC-MA.
+          Seu cadastro foi recebido e está <strong>aguardando aprovação</strong> do administrador do CRECAF-MA.
           Você será notificado quando sua solicitação for analisada.
         </p>
         <a href="/pesquisadores" style={{ display: 'inline-block', background: '#00609a', color: 'white', padding: '14px 28px', borderRadius: 10, fontWeight: 800, fontSize: 15, textDecoration: 'none' }}>
@@ -58,7 +58,7 @@ export default function CadastroPesquisadorPage() {
     <>
       <div style={{ background: '#00609a', padding: '40px 24px', textAlign: 'center', color: 'white' }}>
         <h1 style={{ fontSize: 26, fontWeight: 900, marginBottom: 8 }}>📝 Solicitação de Cadastro</h1>
-        <p style={{ opacity: 0.85, fontSize: 14 }}>Pesquisador — CREDOC-MA</p>
+        <p style={{ opacity: 0.85, fontSize: 14 }}>Pesquisador — CRECAF-MA</p>
       </div>
 
       <div className="content-area" style={{ maxWidth: 700 }}>

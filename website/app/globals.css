@@ -1,6 +1,6 @@
 /* =====================================================================
-   CREDOC-MA · Identidade visual do site
-   Cores medidas na logo oficial do CREDOC (design system CREDOC, nov/2026)
+   CRECAF-MA · Identidade visual do site
+   Cores medidas na logo oficial do CRECAF (design system CRECAF, nov/2026)
    ===================================================================== */
 
 @font-face { font-family: 'Montserrat'; font-weight: 800; font-display: swap; src: url('/fonts/montserrat-800.woff2') format('woff2'); }
@@ -16,7 +16,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  /* identidade CREDOC */
+  /* identidade CRECAF */
   --verde-mata: #044a1e;
   --verde-floresta: #0b5e2b;
   --verde-folha: #1d974e;
@@ -434,7 +434,43 @@ html.contraste .btn-verde *, html.contraste .btn-sol * { color: #000 !important;
   radial-gradient(circle at 12% 88%, rgba(29,151,78,0.16), transparent 45%),
   #ffffff; }
 .arte-logo::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: linear-gradient(90deg, var(--verde-folha) 0 33%, var(--amarelo-sol) 33% 66%, var(--vermelho-urucum) 66% 90%, var(--azul-rio) 90%); }
-.arte-logo img { position: absolute; left: 5%; top: 5%; width: 90%; height: calc(90% - 8px); object-fit: contain; }
+
 @media (max-width: 960px) {
   .cabeca-arte { height: 220px; }
+}
+
+/* ---------- Marca CRECAF composta ---------- */
+.marca-crecaf { display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--verde-mata); }
+.marca-crecaf img { width: auto; object-fit: contain; }
+.mc-sigla { font-family: var(--fonte-marca); font-weight: 900; line-height: 0.9; letter-spacing: 0.01em; margin-top: 4px; }
+.mc-nome { font-family: var(--fonte-texto); font-weight: 800; line-height: 1.15; margin-top: 4px; }
+.mc-sub { font-family: var(--fonte-texto); font-weight: 800; line-height: 1.2; }
+.mc-orn { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 6px; }
+.mc-orn span { flex: 1; height: 2px; background: var(--verde-folha); }
+.marca-crecaf.t-g img { height: 230px; }
+.marca-crecaf.t-g .mc-sigla { font-size: 64px; }
+.marca-crecaf.t-g .mc-nome { font-size: 17px; }
+.marca-crecaf.t-g .mc-sub { font-size: 16px; }
+.marca-crecaf.t-g .mc-orn { max-width: 380px; }
+.marca-crecaf.t-m img { height: 118px; }
+.marca-crecaf.t-m .mc-sigla { font-size: 36px; }
+.marca-crecaf.t-m .mc-nome { font-size: 11px; }
+.marca-crecaf.t-m .mc-sub { font-size: 10.5px; }
+.marca-crecaf.t-m .mc-orn { max-width: 250px; margin-top: 3px; }
+.marca-crecaf.t-p img { height: 58px; }
+.marca-crecaf.t-p .mc-sigla { font-size: 20px; }
+.marca-crecaf.t-p .mc-nome { font-size: 6.5px; }
+.marca-crecaf.t-p .mc-sub { font-size: 6.5px; }
+.marca-crecaf.t-p .mc-orn { max-width: 120px; margin-top: 2px; }
+@media (max-width: 640px) {
+  .marca-crecaf.t-g img { height: 140px; }
+  .marca-crecaf.t-g .mc-sigla { font-size: 40px; }
+  .marca-crecaf.t-g .mc-nome { font-size: 11.5px; }
+  .marca-crecaf.t-g .mc-sub { font-size: 11px; }
+  .marca-crecaf.t-g .mc-orn { max-width: 240px; }
+}
+html.contraste .marca-crecaf div { color: #044a1e !important; }
+@media (max-width: 640px) {
+  .hero-arte { aspect-ratio: auto; }
+  .hero-arte .arte-logo { padding: 22px 10px 30px; }
 }

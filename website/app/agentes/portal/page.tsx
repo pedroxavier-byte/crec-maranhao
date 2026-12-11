@@ -93,7 +93,7 @@ export default function PortalAgentePage() {
       {/* HEADER */}
       <div style={{ background: 'var(--verde)', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
         <div>
-          <div style={{ color: 'rgba(255,255,255,0.75)', fontSize: 12, fontWeight: 600 }}>Portal do Agente Territorial — CREDOC-MA</div>
+          <div style={{ color: 'rgba(255,255,255,0.75)', fontSize: 12, fontWeight: 600 }}>Portal do Agente Territorial — CRECAF-MA</div>
           <div style={{ color: 'white', fontSize: 18, fontWeight: 900 }}>👋 Olá, {agente?.nome.split(' ')[0]}!</div>
           <div style={{ color: 'rgba(255,255,255,0.75)', fontSize: 12 }}>{agente?.municipios?.join(', ')}</div>
         </div>
@@ -222,7 +222,7 @@ export default function PortalAgentePage() {
                 <textarea style={{ ...inputStyle, minHeight: 120, resize: 'vertical' }} value={formPesquisa.observacoes} onChange={e => setFormPesquisa(f => ({ ...f, observacoes: e.target.value }))} placeholder="Descreva o que foi observado e coletado na visita..." />
               </div>
               <div style={{ background: '#fff7d6', border: '1px solid #f3d77a', borderRadius: 8, padding: 12, marginBottom: 20, fontSize: 13, color: '#87451d' }}>
-                📋 <strong>Formulário padrão em breve</strong> — O formulário padronizado de pesquisa será disponibilizado pelo CREDOC-MA em breve.
+                📋 <strong>Formulário padrão em breve</strong> — O formulário padronizado de pesquisa será disponibilizado pelo CRECAF-MA em breve.
               </div>
               <button type="submit" disabled={salvando} style={{ width: '100%', background: 'var(--verde)', color: 'white', border: 'none', borderRadius: 10, padding: 14, fontSize: 15, fontWeight: 800, cursor: 'pointer' }}>
                 {salvando ? '⏳ Salvando...' : '✅ Registrar Pesquisa'}

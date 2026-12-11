@@ -1,7 +1,7 @@
 import Painel from './Painel';
 import { Cabeca, ArteLogo } from '../components/Marca';
 
-export const metadata = { title: 'Indicadores educacionais · CREDOC-MA' };
+export const metadata = { title: 'Indicadores educacionais · CRECAF-MA' };
 
 const ESTRUTURA = [
   { nome: 'Dados gerais', cor: '#1d974e' },

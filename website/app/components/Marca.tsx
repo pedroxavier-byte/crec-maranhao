@@ -1,4 +1,4 @@
-// Elementos gráficos da identidade CREDOC: ornamento de chevrons e faixa tricolor.
+// Elementos gráficos da identidade CRECAF: ornamento de chevrons e faixa tricolor.
 
 export function Chevrons({ largura = 150 }: { largura?: number }) {
   // Ordem da logo: vermelho, verde, laranja, losango azul, laranja, verde, vermelho
@@ -52,11 +52,24 @@ export function Cabeca({ rotulo, titulo, destaque, sub, arte }: { rotulo: string
   );
 }
 
-// Logo oficial do CREDOC em painel claro, usada no topo da página inicial e das abas
+// Marca do CRECAF: emblema da logo com o nome composto na fonte da marca
+export function MarcaCrecaf({ tamanho = 'm' }: { tamanho?: 'p' | 'm' | 'g' }) {
+  return (
+    <div className={`marca-crecaf t-${tamanho}`}>
+      <img src="/marca/crecaf-emblema-g.webp" alt="" />
+      <div className="mc-sigla">CRECAF</div>
+      <div className="mc-nome">Centro de Referência de Educação do Campo,<br />das Águas e das Florestas do Maranhão</div>
+      <div className="mc-sub">(CRECAF-MA)</div>
+      <div className="mc-orn"><span /><Chevrons largura={tamanho === 'p' ? 70 : tamanho === 'g' ? 130 : 100} /><span /></div>
+    </div>
+  );
+}
+
+// Painel claro com a marca, usado no topo da página inicial e das abas
 export function ArteLogo({ grande = false }: { grande?: boolean }) {
   return (
-    <div className={`arte-logo ${grande ? 'grande' : ''}`}>
-      <img src="/marca/credoc-logo-g.webp" alt="Logo do CREDOC, Centro de Referência de Educação do Campo, das Águas e das Florestas do Maranhão" />
+    <div className={`arte-logo ${grande ? 'grande' : ''}`} role="img" aria-label="Marca do CRECAF, Centro de Referência de Educação do Campo, das Águas e das Florestas do Maranhão">
+      <MarcaCrecaf tamanho={grande ? 'g' : 'm'} />
     </div>
   );
 }

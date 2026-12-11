@@ -1,7 +1,7 @@
 import MapaMaranhao from '../components/MapaMaranhao';
 import { Cabeca, ArteLogo } from '../components/Marca';
 
-export const metadata = { title: 'Mapas interativos · CREDOC-MA' };
+export const metadata = { title: 'Mapas interativos · CRECAF-MA' };
 
 export default function MapasPage() {
   return (

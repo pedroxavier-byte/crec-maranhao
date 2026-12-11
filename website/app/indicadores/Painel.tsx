@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { MUNICIPIOS, URE_DE, LISTA_URES, somar, fmt } from '../../lib/territorio';
 import { IconeAgua, IconeRaio, IconeReciclar, IconeCano, IconeEscola, IconePessoas, IconeGrafico, IconeLivro, IconeMegafone, IconeFolha } from '../components/Icones';
 
-// As seis dimensões do Diagnóstico da Educação do Campo (estrutura de informações do CREDOC-MA)
+// As seis dimensões do Diagnóstico da Educação do Campo (estrutura de informações do CRECAF-MA)
 const DIMENSOES = [
   { id: 'gerais', nome: 'Dados gerais', cor: '#1d974e', indicadores: ['Funcionamento', 'Serviços: água, luz, energia, esgotamento e lixo', 'Infraestrutura', 'Salas de aula', 'Equipamentos', 'Profissionais', 'Projetos pedagógicos', 'Multisseriada / multietapa', 'Situação: ativo, paralisado ou extinto', 'Transporte'] },
   { id: 'matriculas', nome: 'Matrículas', cor: '#87451d', indicadores: ['Etapas', 'Gênero', 'Cor/raça', 'Faixa etária', 'Turno / tempo', 'Alimentação escolar'] },

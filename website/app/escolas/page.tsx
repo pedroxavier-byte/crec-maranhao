@@ -110,7 +110,7 @@ export default function EscolasPage() {
           <p>
             <strong>Sobre as Políticas Públicas:</strong> Cada escola está cadastrada em programas como PNAE (Alimentação Escolar),
             PNATE (Transporte), PRONACAMPO, PDDE Campo, PNLD Campo/Indígena, Escola da Terra, PROCAMPO, PNEERQ e PNEEI-TEE.
-            Para ver os programas de cada escola em detalhes, use o aplicativo CREDOC-MA.
+            Para ver os programas de cada escola em detalhes, use o aplicativo CRECAF-MA.
           </p>
         </div>
 

@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import Resultados from './Resultados';
 
-export const metadata = { title: 'Buscar no site · CREDOC-MA' };
+export const metadata = { title: 'Buscar no site · CRECAF-MA' };
 
 export default function BuscaPage() {
   return (

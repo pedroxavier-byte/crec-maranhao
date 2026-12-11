@@ -29,7 +29,7 @@ const CAMADAS: { id: Camada; rotulo: string }[] = [
   { id: 'indigena', rotulo: 'Escolas em terra indígena' },
 ];
 
-// Escalas na identidade CREDOC
+// Escalas na identidade CRECAF
 const ESCALA_VERDE = ['#eef3e6', '#c9e2b3', '#8cc63f', '#1d974e', '#044a1e'];
 const ESCALA_SOL = ['#fbf3dc', '#fde39a', '#fdab01', '#d97a06', '#87451d'];
 const ESCALA_RIO = ['#eaf4fa', '#b9dcf0', '#5fb1dd', '#0079be', '#004a78'];
