@@ -88,6 +88,8 @@ function Rodape() {
               <a href="/pronacampo">Novo PRONACAMPO</a>
               <a href="https://www.educacao.ma.gov.br" target="_blank" rel="noopener noreferrer">SEDUC-MA</a>
               <a href="https://portais.ufma.br" target="_blank" rel="noopener noreferrer">UFMA</a>
+              <a href="https://portal.ifma.edu.br" target="_blank" rel="noopener noreferrer">IFMA</a>
+              <a href="https://www.uema.br" target="_blank" rel="noopener noreferrer">UEMA</a>
             </div>
           </div>
         </div>
