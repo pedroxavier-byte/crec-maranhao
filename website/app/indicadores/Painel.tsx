@@ -12,6 +12,19 @@ const DIMENSOES = [
   { id: 'comunidade', nome: 'Relação com a comunidade', cor: '#d02318' },
 ];
 
+// Itens da dimensão Relação com a comunidade: dados ainda a pesquisar e inserir.
+// destaque = itens marcados em vermelho na estrutura do formulário.
+const ITENS_COMUNIDADE: { rotulo: string; destaque?: boolean }[] = [
+  { rotulo: 'Localização da escola' },
+  { rotulo: 'Órgãos colegiados em funcionamento na escola' },
+  { rotulo: 'Espaços para atividades de integração escola-comunidade' },
+  { rotulo: 'Escola realiza atividade na comunidade' },
+  { rotulo: 'Escola possui unidade executora' },
+  { rotulo: 'Escola tem auto-organização estudantil', destaque: true },
+  { rotulo: 'Escola tem participação dos movimentos sociais', destaque: true },
+  { rotulo: 'Financiamento e articulação institucional' },
+];
+
 const NOME_BASE: Record<string, string> = { esc: 'das escolas', mat: 'das matrículas', doc: 'dos docentes', gest: 'dos gestores', tur: 'das turmas' };
 
 function Linha({ rotulo, valor, total, cor }: { rotulo: string; valor: number; total?: number; cor: string }) {
@@ -138,6 +151,15 @@ export default function Painel() {
                 </div>
               </>
             )}
+            {dim === 'comunidade' && ITENS_COMUNIDADE.map((item, n) => (
+              <div key={item.rotulo} className="ind-card" style={{ borderTop: `5px solid ${d.cor}` }}>
+                <h3 style={item.destaque ? { color: '#d02318' } : undefined}>{n + 1}. {item.rotulo}</h3>
+                <div style={{ margin: '4px 0 8px' }}><span className="selo-integrar">A pesquisar</span></div>
+                <p style={{ fontSize: 14, color: 'var(--texto-suave)', margin: 0 }}>
+                  Dados a serem pesquisados e inseridos a partir dos instrumentos aplicados pelos agentes territoriais.
+                </p>
+              </div>
+            ))}
             {grupos.map(g => {
               const total = g.base ? t[BASE[g.base]] : undefined;
               return (
