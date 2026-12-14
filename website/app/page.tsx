@@ -1,7 +1,8 @@
 import { noticiasMock } from '@data/noticias';
-import { TOTAL_AGENTES, URES_AGENTES, MUNICIPIOS_COM_AGENTE } from '@data/agentesGovernanca';
+import { TOTAL_AGENTES, URES_AGENTES, MUNICIPIOS_COM_AGENTE, AGENTE_ESTADUAL } from '@data/agentesGovernanca';
 import { Ornamento, ArteLogo } from './components/Marca';
 import { IconeLivro, IconeAlvo, IconeFolha, IconeDoc, IconePessoas, IconeMapa } from './components/Icones';
+import Estrutura from './components/Estrutura';
 import { somar, MUNICIPIOS, ANO_CENSO, fmt } from '../lib/territorio';
 
 const censo = somar(MUNICIPIOS.map(m => m.chave));
@@ -23,8 +24,9 @@ const MARCOS = [
 ];
 
 const ABAS_CARDS = [
-  { href: '/praticas', titulo: 'Práticas educativas', texto: 'Conheça experiências e metodologias', icone: <IconeFolha />, fundo: '#e4ece5' },
-  { href: '/producao', titulo: 'Produção científica', texto: 'Acesse estudos e pesquisas', icone: <IconeDoc />, fundo: '#f3ecd8' },
+  { href: '/legislacao', titulo: 'Legislação nacional e estadual', texto: 'Leis, decretos, portarias e resoluções', icone: <IconeLivro />, fundo: '#f1e6f4' },
+  { href: '/praticas', titulo: 'Práticas educativas no estado', texto: 'Conheça experiências e metodologias', icone: <IconeFolha />, fundo: '#e4ece5' },
+  { href: '/producao', titulo: 'Estado da arte e produção científica', texto: 'Acesse estudos e pesquisas', icone: <IconeDoc />, fundo: '#f3ecd8' },
   { href: '/agentes', titulo: 'Agentes do Novo Pronacampo', texto: 'Conheça os agentes e suas ações', icone: <IconePessoas />, fundo: '#e2f0f9' },
   { href: '/acoes', titulo: 'Ações no estado', texto: 'Acompanhe iniciativas e articulações', icone: <IconeMapa />, fundo: '#fff3cf' },
 ];
@@ -35,8 +37,8 @@ export default function Home() {
       <section className="hero">
         <div className="hero-inner">
           <div>
-            <span className="hero-rotulo">Educação do Campo, das Águas e das Florestas</span>
-            <h1 className="hero-titulo">Territorializar a educação: <em>monitorar e avaliar</em></h1>
+            <span className="hero-rotulo">CRECAF-MA · UFMA · Novo PRONACAMPO</span>
+            <h1 className="hero-titulo hero-titulo-longo">Territorializar a Educação do Campo, das Águas e das Florestas: <em>monitorar e avaliar</em></h1>
             <p className="hero-sub">
               Indicadores, mapas, práticas e pesquisas sobre as escolas do campo, quilombolas, indígenas e das águas do Maranhão, reunidos em um só lugar.
             </p>
@@ -64,22 +66,48 @@ export default function Home() {
             <div className="bloco bloco-verde">
               <div className="bloco-icone"><IconeLivro /></div>
               <div>
-                <h2>O que é o Centro de Referência</h2>
+                <h2>O que é o CRECAF?</h2>
                 <p>
-                  O CRECAF-MA é o Centro de Referência de Educação do Campo, das Águas e das Florestas do Maranhão, sediado na UFMA, Campus Bacabal, no âmbito do Novo PRONACAMPO. Acompanha a formação dos Agentes de Governança Territorial e articula universidade, redes de ensino e movimentos sociais em torno das escolas do campo.
+                  O CRECAF-MA é o Centro de Referência em Educação do Campo, das Águas e das Florestas do Maranhão, sediado na UFMA, Campus Bacabal, no âmbito do Novo PRONACAMPO. Acompanha a formação dos Agentes de Governança Territorial e articula universidade, redes de ensino e movimentos sociais em torno das escolas do campo.
                 </p>
               </div>
             </div>
             <div className="bloco bloco-palha">
               <div className="bloco-icone"><IconeAlvo /></div>
               <div>
-                <h2>Objetivo do site</h2>
+                <h2>Objetivo</h2>
                 <p>
                   Reunir indicadores, mapas, práticas educativas e produção científica para apoiar o conhecimento dos territórios e o monitoramento da política de Educação do Campo no estado.
                 </p>
               </div>
             </div>
           </div>
+        </section>
+
+        <section className="secao" id="linha-do-tempo" style={{ paddingTop: 24, paddingBottom: 24 }}>
+          <div className="card"><div className="card-body">
+            <div className="rotulo">Marcos</div>
+            <h2 className="secao-titulo" style={{ fontSize: 24 }}>Linha do tempo da EDUCAF no Estado</h2>
+            <p className="secao-sub" style={{ marginBottom: 18 }}>Marcos da Educação do Campo, das Águas e das Florestas (EDUCAF) no Maranhão.</p>
+            <div className="linha-tempo">
+              {MARCOS.map(m => (
+                <div key={m.data} className="marco">
+                  <div className="marco-ponto" style={{ borderColor: m.cor }} />
+                  <div className="marco-data">{m.data}</div>
+                  <div className="marco-texto">{m.texto}</div>
+                </div>
+              ))}
+            </div>
+          </div></div>
+        </section>
+
+        <section className="secao" id="estrutura" style={{ paddingTop: 24, paddingBottom: 24 }}>
+          <div className="card"><div className="card-body">
+            <div className="rotulo">Governança no Maranhão</div>
+            <h2 className="secao-titulo" style={{ fontSize: 24 }}>Estrutura do Centro</h2>
+            <p className="secao-sub" style={{ marginBottom: 22 }}>Como o CRECAF-MA se organiza no estado, da coordenação estadual aos agentes nos territórios, dentro da coordenação federativa do Novo PRONACAMPO.</p>
+            <Estrutura agentes={TOTAL_AGENTES} ures={URES_AGENTES.length} municipios={MUNICIPIOS_COM_AGENTE.length} agenteEstadual={AGENTE_ESTADUAL} />
+          </div></div>
         </section>
 
         <section className="secao" style={{ paddingTop: 24, paddingBottom: 24 }}>
@@ -101,39 +129,6 @@ export default function Home() {
                 <span className="aba-seta" aria-hidden="true">→</span>
               </a>
             ))}
-          </div>
-        </section>
-
-        <section className="secao" style={{ paddingTop: 40, paddingBottom: 24 }}>
-          <div style={{ display: 'grid', gap: 20 }}>
-            <div className="card"><div className="card-body">
-              <div className="rotulo">Marcos</div>
-              <h2 className="secao-titulo" style={{ fontSize: 22 }}>Linha do tempo da Educação do Campo no estado</h2>
-              <p className="secao-sub" style={{ marginBottom: 18 }}>Marcos, políticas e iniciativas relacionadas à educação nos territórios.</p>
-              <div className="linha-tempo">
-                {MARCOS.map(m => (
-                  <div key={m.data} className="marco">
-                    <div className="marco-ponto" style={{ borderColor: m.cor }} />
-                    <div className="marco-data">{m.data}</div>
-                    <div className="marco-texto">{m.texto}</div>
-                  </div>
-                ))}
-              </div>
-            </div></div>
-            <div className="card"><div className="card-body" style={{ display: 'flex', gap: 28, alignItems: 'center', flexWrap: 'wrap' }}>
-              <div style={{ minWidth: 260 }}>
-                <div className="rotulo">Gestão</div>
-                <h2 className="secao-titulo" style={{ fontSize: 22 }}>Organização do Centro</h2>
-                <p className="secao-sub" style={{ marginBottom: 0 }}>Conheça a estrutura e os espaços de participação.</p>
-              </div>
-              <div className="org" style={{ flex: 1, minWidth: 280 }}>
-                <div className="org-caixa" style={{ background: '#044a1e', color: '#fff' }}>Coordenação executiva</div>
-                <div className="org-liga" />
-                <div className="org-caixa" style={{ background: '#e2f0f9', color: '#00609a' }}>Coordenação ampliada</div>
-                <div className="org-liga" />
-                <div className="org-caixa" style={{ background: '#f3ecd8', color: '#87451d' }}>Colegiado de base</div>
-              </div>
-            </div></div>
           </div>
         </section>
 

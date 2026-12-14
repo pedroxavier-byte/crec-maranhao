@@ -58,7 +58,7 @@ export function MarcaCrecaf({ tamanho = 'm' }: { tamanho?: 'p' | 'm' | 'g' }) {
     <div className={`marca-crecaf t-${tamanho}`}>
       <img src="/marca/crecaf-emblema-g.webp" alt="" />
       <div className="mc-sigla">CRECAF</div>
-      <div className="mc-nome">Centro de Referência de Educação do Campo,<br />das Águas e das Florestas do Maranhão</div>
+      <div className="mc-nome">Centro de Referência em Educação do Campo,<br />das Águas e das Florestas do Maranhão</div>
       <div className="mc-sub">(CRECAF-MA)</div>
       <div className="mc-orn"><span /><Chevrons largura={tamanho === 'p' ? 70 : tamanho === 'g' ? 130 : 100} /><span /></div>
     </div>
@@ -68,7 +68,7 @@ export function MarcaCrecaf({ tamanho = 'm' }: { tamanho?: 'p' | 'm' | 'g' }) {
 // Painel claro com a marca, usado no topo da página inicial e das abas
 export function ArteLogo({ grande = false }: { grande?: boolean }) {
   return (
-    <div className={`arte-logo ${grande ? 'grande' : ''}`} role="img" aria-label="Marca do CRECAF, Centro de Referência de Educação do Campo, das Águas e das Florestas do Maranhão">
+    <div className={`arte-logo ${grande ? 'grande' : ''}`} role="img" aria-label="Marca do CRECAF, Centro de Referência em Educação do Campo, das Águas e das Florestas do Maranhão">
       <MarcaCrecaf tamanho={grande ? 'g' : 'm'} />
     </div>
   );

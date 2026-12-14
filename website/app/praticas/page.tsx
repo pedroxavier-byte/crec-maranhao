@@ -20,7 +20,7 @@ export default function PraticasPage() {
   return (
     <>
       <Cabeca
-        rotulo="Práticas educativas"
+        rotulo="Práticas educativas no estado"
         titulo="Experiências que nascem"
         destaque="do território"
         sub="Metodologias e experiências de escolas do campo, das águas e das florestas do Maranhão, para inspirar o planejamento e a formação de educadoras e educadores."

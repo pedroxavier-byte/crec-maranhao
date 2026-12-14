@@ -5,12 +5,12 @@ import { ABAS } from './components/abas';
 import { Chevrons, FaixaTricolor, MarcaCrecaf } from './components/Marca';
 
 export const metadata: Metadata = {
-  title: 'CRECAF-MA · Centro de Referência de Educação do Campo, das Águas e das Florestas do Maranhão',
+  title: 'CRECAF-MA · Centro de Referência em Educação do Campo, das Águas e das Florestas do Maranhão',
   description: 'Indicadores, mapas, práticas educativas e produção científica sobre a Educação do Campo, das Águas e das Florestas no Maranhão. Agentes de Governança Territorial do Novo PRONACAMPO.',
   keywords: 'educação do campo, maranhão, quilombola, indígena, CRECAF, Novo PRONACAMPO, agentes de governança territorial, UFMA',
   openGraph: {
     title: 'CRECAF-MA',
-    description: 'Centro de Referência de Educação do Campo, das Águas e das Florestas do Maranhão',
+    description: 'Centro de Referência em Educação do Campo, das Águas e das Florestas do Maranhão',
     images: ['/marca/crecaf-emblema.png'],
   },
   icons: { icon: '/marca/crecaf-emblema.webp' },
@@ -50,7 +50,7 @@ function Rodape() {
               <img src="/marca/crecaf-emblema.webp" alt="" />
               <div>
                 <strong>CRECAF-MA</strong>
-                <span style={{ fontSize: 13 }}>Centro de Referência de Educação do Campo, das Águas e das Florestas do Maranhão</span>
+                <span style={{ fontSize: 13 }}>Centro de Referência em Educação do Campo, das Águas e das Florestas do Maranhão</span>
               </div>
             </div>
             <p className="footer-texto">

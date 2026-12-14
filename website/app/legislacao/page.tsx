@@ -1,7 +1,11 @@
 import { legislacaoMock } from '@data/legislacao';
+import { Cabeca, ArteLogo } from '../components/Marca';
 
+export const metadata = { title: 'Legislação nacional e estadual · CRECAF-MA' };
+
+const TIPO_LABEL: Record<string, string> = { lei: 'Lei', decreto: 'Decreto', resolucao: 'Resolução', portaria: 'Portaria', instrucao_normativa: 'Instrução normativa', parecer: 'Parecer' };
 const AMBITO_COR: Record<string, string> = { federal: '#d02318', estadual: '#00609a', municipal: '#12723a' };
-const AMBITO_LABEL: Record<string, string> = { federal: 'Federal', estadual: 'Estadual', municipal: 'Municipal' };
+const AMBITO_LABEL: Record<string, string> = { federal: 'Nacional', estadual: 'Estadual', municipal: 'Municipal' };
 
 export default function LegislacaoPage() {
   const federal = legislacaoMock.filter(l => l.ambito === 'federal');
@@ -15,19 +19,22 @@ export default function LegislacaoPage() {
 
   return (
     <>
-      <div className="page-header">
-        <h1>⚖️ Legislação</h1>
-        <p>{legislacaoMock.length} instrumentos legais sobre Educação do Campo no Maranhão e no Brasil</p>
-      </div>
+      <Cabeca
+        rotulo="Legislação nacional e estadual"
+        titulo="As normas que garantem"
+        destaque="a Educação do Campo"
+        sub={`${legislacaoMock.length} leis, decretos, portarias e resoluções federais e do Maranhão sobre a Educação do Campo, das Águas e das Florestas.`}
+        arte={<ArteLogo />}
+      />
 
-      <div className="content-area">
+      <div className="container" style={{ paddingTop: 44, paddingBottom: 56 }}>
 
         {/* RESUMO */}
         <div className="grade-3" style={{ marginBottom: 40 }}>
           {grupos.map(g => (
             <div key={g.ambito} className="stat-card" style={{ borderTopColor: AMBITO_COR[g.ambito] }}>
               <div className="stat-numero" style={{ color: AMBITO_COR[g.ambito] }}>{g.lista.length}</div>
-              <div className="stat-label">Âmbito {g.label}</div>
+              <div className="stat-label">{g.ambito === 'federal' ? 'Normas nacionais' : 'Normas do Maranhão'}</div>
             </div>
           ))}
         </div>
@@ -36,7 +43,7 @@ export default function LegislacaoPage() {
         {grupos.map(g => (
           <section key={g.ambito} style={{ marginBottom: 48 }}>
             <h2 style={{ fontSize: 20, fontWeight: 800, color: AMBITO_COR[g.ambito], marginBottom: 20, display: 'flex', alignItems: 'center', gap: 10 }}>
-              ⚖️ {AMBITO_LABEL[g.ambito]} ({g.lista.length})
+              {g.ambito === 'federal' ? 'Nacional' : AMBITO_LABEL[g.ambito]} ({g.lista.length})
             </h2>
             {g.lista.map(lei => (
               <div key={lei.id} className="card" style={{ marginBottom: 14, borderLeft: `4px solid ${AMBITO_COR[g.ambito]}` }}>
@@ -47,8 +54,8 @@ export default function LegislacaoPage() {
                         <span className="badge" style={{ background: AMBITO_COR[g.ambito] + '20', color: AMBITO_COR[g.ambito] }}>
                           {AMBITO_LABEL[g.ambito]}
                         </span>
-                        <span className="badge badge-verde">{(lei as any).tipo || 'Lei'}</span>
-                        {(lei as any).destaque && <span style={{ fontSize: 16 }}>⭐</span>}
+                        <span className="badge badge-verde">{TIPO_LABEL[(lei as any).tipo] || 'Lei'}</span>
+                        {(lei as any).destaque && <span className="badge" style={{ background: '#fff3cf', color: '#87451d' }}>Destaque</span>}
                       </div>
                       <div style={{ fontSize: 16, fontWeight: 800, color: 'var(--texto)', marginBottom: 4 }}>
                         {(lei as any).numero || lei.titulo}

@@ -15,7 +15,6 @@ const PERTENCE: Record<string, string> = {
   '/fopec': '/acoes',
   '/conec': '/acoes',
   '/pronacampo': '/acoes',
-  '/legislacao': '/acoes',
 };
 
 function abaAtiva(caminho: string) {
@@ -77,11 +76,12 @@ export default function Cabecalho() {
       </div>
       <header className="header">
         <div className="header-inner">
-          <a href="/" className="marca" aria-label="CRECAF, página inicial">
-            <img src="/marca/crecaf-emblema.webp" alt="" width={66} height={44} />
+          <a href="/" className="marca" aria-label="CRECAF-MA, página inicial">
+            <img className="marca-pronacampo" src="/marca/pronacampo.png" alt="Novo PRONACAMPO" width={156} height={54} />
+            <span className="marca-div" aria-hidden="true" />
             <div>
-              <div className="marca-sigla">CRECAF</div>
-              <div className="marca-nome">Centro de Referência de Educação do Campo, das Águas e das Florestas do Maranhão</div>
+              <div className="marca-nome">Centro de Referência em Educação do Campo, das Águas e das Florestas</div>
+              <div className="marca-sigla">CRECAF-MA <span>Maranhão</span></div>
             </div>
           </a>
           <div className="header-dir">
@@ -96,8 +96,11 @@ export default function Cabecalho() {
         </div>
         <div className="nav-linha">
           <nav className="header-nav" aria-label="Principal">
-            {ABAS.map(l => (
-              <a key={l.href} href={l.href} className={ativa === l.href ? 'ativo' : ''} aria-current={ativa === l.href ? 'page' : undefined}>{l.label}</a>
+            {ABAS.map((l, i) => (
+              <span key={l.href} className="nav-item">
+                {i > 0 && <span className="nav-seta" aria-hidden="true">➜</span>}
+                <a href={l.href} style={{ background: l.cor }} className={ativa === l.href ? 'ativo' : ''} aria-current={ativa === l.href ? 'page' : undefined}>{l.label}</a>
+              </span>
             ))}
           </nav>
         </div>

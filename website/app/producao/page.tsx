@@ -2,7 +2,7 @@ import { materiaisMock } from '@data/materiais';
 import { Cabeca, ArteLogo } from '../components/Marca';
 import Acervo from './Acervo';
 
-export const metadata = { title: 'Produção científica · CRECAF-MA' };
+export const metadata = { title: 'Estado da arte e produção científica · CRECAF-MA' };
 
 const comLink = materiaisMock.filter(m => m.url);
 
@@ -12,7 +12,7 @@ export default function ProducaoPage() {
   return (
     <>
       <Cabeca
-        rotulo="Produção científica"
+        rotulo="Estado da arte e produção científica"
         titulo="Pesquisa a serviço"
         destaque="dos territórios"
         sub="Artigos, pesquisas, livros e documentos sobre Educação do Campo, quilombola, indígena e das águas, com acesso aberto."
