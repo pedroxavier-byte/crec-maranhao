@@ -4,6 +4,11 @@ import { IconeEscola, IconeMegafone, IconeGrafico } from '../components/Icones';
 
 export const metadata = { title: 'Agentes do Novo Pronacampo · CRECAF-MA' };
 
+const iniciais = (nome: string) => {
+  const p = nome.split(' ').filter(x => x.length > 2);
+  return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase();
+};
+
 const ures = [...URES_AGENTES].sort((a, b) => a.ure.localeCompare(b.ure, 'pt-BR'));
 
 export default function AgentesPage() {
@@ -31,7 +36,7 @@ export default function AgentesPage() {
             <div>
               <div className="rotulo">Quadro atualizado em dezembro de 2026</div>
               <h2 className="secao-titulo">Relação dos agentes por Unidade Regional de Educação</h2>
-              <p className="secao-sub">Abaixo de cada nome, o município de referência do agente.</p>
+              <p className="secao-sub">Ao lado de cada foto, o nome e o município de referência do agente.</p>
             </div>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
               <a href="/mapas" className="ver-mais">Ver no mapa →</a>
@@ -48,8 +53,13 @@ export default function AgentesPage() {
                 </div>
                 {u.agentes.map(a => (
                   <div key={a.nome} className="agente">
-                    <strong>{a.nome}</strong>
-                    <span>{a.municipio}</span>
+                    {a.foto
+                      ? <img src={a.foto} alt={`Foto de ${a.nome}`} className="agente-foto" loading="lazy" width={56} height={56} />
+                      : <span className="agente-foto agente-iniciais" aria-hidden="true">{iniciais(a.nome)}</span>}
+                    <div>
+                      <strong>{a.nome}</strong>
+                      <span>{a.municipio}</span>
+                    </div>
                   </div>
                 ))}
                 <details className="ure-muns">
