@@ -13,7 +13,7 @@ const PESSOA = 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-1a8 8 0 0 1 16 0v1';
 const CAPELO = 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6';
 const AGUA = 'M8 3s-4 5-4 8a4 4 0 0 0 8 0c0-3-4-8-4-8zM16 9s-3 3.5-3 5.5a3 3 0 0 0 6 0C19 12.5 16 9 16 9z';
 
-export default function Estrutura({ agentes, ures, municipios, agenteEstadual }: { agentes: number; ures: number; municipios: number; agenteEstadual: string }) {
+export default function Estrutura({ agentes, ures, municipios}: { agentes: number; ures: number; municipios: number }) {
   return (
     <div className="estr" role="group" aria-label="Organograma da estrutura do CRECAF-MA">
       {/* Nível estadual */}
@@ -29,7 +29,7 @@ export default function Estrutura({ agentes, ures, municipios, agenteEstadual }:
           </div>
           <div className="estr-desce" />
           <div className="estr-tres">
-            <div className="estr-caixa"><span className="estr-ic"><Icone d={PESSOAS} /></span><div><strong>Agente de Governança Estadual</strong><span>{agenteEstadual}</span></div></div>
+            <div className="estr-caixa"><span className="estr-ic"><Icone d={PESSOAS} /></span><div><strong>Agente de Governança Estadual</strong></div></div>
             <div className="estr-caixa"><span className="estr-ic"><Icone d={PESSOA} /></span><div><strong>Coordenação de gestão pedagógica</strong></div></div>
             <div className="estr-caixa"><span className="estr-ic"><Icone d={CAPELO} /></span><div><strong>Agentes de formação</strong></div></div>
           </div>

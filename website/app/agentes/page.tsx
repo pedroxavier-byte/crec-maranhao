@@ -1,4 +1,4 @@
-import { URES_AGENTES, TOTAL_AGENTES, MUNICIPIOS_COM_AGENTE, FONTE_AGENTES, AGENTE_ESTADUAL } from '@data/agentesGovernanca';
+import { URES_AGENTES, TOTAL_AGENTES, MUNICIPIOS_COM_AGENTE, FONTE_AGENTES} from '@data/agentesGovernanca';
 import { Cabeca, Ornamento, ArteLogo } from '../components/Marca';
 import { IconeEscola, IconeMegafone, IconeGrafico } from '../components/Icones';
 
@@ -31,7 +31,7 @@ export default function AgentesPage() {
             <div>
               <div className="rotulo">Quadro atualizado em dezembro de 2026</div>
               <h2 className="secao-titulo">Relação dos agentes por Unidade Regional de Educação</h2>
-              <p className="secao-sub">Agente estadual: {AGENTE_ESTADUAL}. Abaixo de cada nome, o município de referência do agente.</p>
+              <p className="secao-sub">Abaixo de cada nome, o município de referência do agente.</p>
             </div>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
               <a href="/mapas" className="ver-mais">Ver no mapa →</a>

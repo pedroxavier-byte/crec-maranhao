@@ -1,5 +1,5 @@
 import { noticiasMock } from '@data/noticias';
-import { TOTAL_AGENTES, URES_AGENTES, MUNICIPIOS_COM_AGENTE, AGENTE_ESTADUAL } from '@data/agentesGovernanca';
+import { TOTAL_AGENTES, URES_AGENTES, MUNICIPIOS_COM_AGENTE} from '@data/agentesGovernanca';
 import { Ornamento, ArteLogo } from './components/Marca';
 import { IconeLivro, IconeAlvo, IconeFolha, IconeDoc, IconePessoas, IconeMapa } from './components/Icones';
 import Estrutura from './components/Estrutura';
@@ -106,7 +106,7 @@ export default function Home() {
             <div className="rotulo">Governança no Maranhão</div>
             <h2 className="secao-titulo" style={{ fontSize: 24 }}>Estrutura do Centro</h2>
             <p className="secao-sub" style={{ marginBottom: 22 }}>Como o CRECAF-MA se organiza no estado, da coordenação estadual aos agentes nos territórios, dentro da coordenação federativa do Novo PRONACAMPO.</p>
-            <Estrutura agentes={TOTAL_AGENTES} ures={URES_AGENTES.length} municipios={MUNICIPIOS_COM_AGENTE.length} agenteEstadual={AGENTE_ESTADUAL} />
+            <Estrutura agentes={TOTAL_AGENTES} ures={URES_AGENTES.length} municipios={MUNICIPIOS_COM_AGENTE.length} />
           </div></div>
         </section>
 

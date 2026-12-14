@@ -6,7 +6,6 @@ export type UreAgentes = { ure: string; agentes: AgenteGT[]; municipios: string[
 
 export const FONTE_AGENTES = 'Relação dos Agentes de Governança Territorial do CRECAF-MA (30/09/2026), atualizada conforme o Ofício nº 31/2026, SUPMODE/SEDUC-MA, de 09/12/2026. Malha municipal: IBGE.';
 
-export const AGENTE_ESTADUAL = 'Jocenilson M. Costa';
 
 export const URES_AGENTES: UreAgentes[] = [
   {
