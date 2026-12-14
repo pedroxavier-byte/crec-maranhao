@@ -35,6 +35,17 @@ export default function Estrutura({ agentes, ures, municipios}: { agentes: numbe
           </div>
           <div className="estr-desce" />
           <div className="estr-caixa estr-larga"><span className="estr-ic"><Icone d={PESSOAS} /></span><div><strong>Representantes da Undime, do Consed, da Andifes e do Conif no Maranhão</strong></div></div>
+          <div className="estr-desce" />
+          <div className="estr-conselho">
+            <strong>Conselho orgânico</strong>
+            <div className="estr-membros">
+              <a href="/fopec">FOPEC-MA</a>
+              <a href="/conec">Comitê Executivo Estadual</a>
+              <span>UFMA</span>
+              <span>IFMA</span>
+              <span>UEMA</span>
+            </div>
+          </div>
         </div>
         <a href="/conec" className="estr-lado">Comitê Executivo Estadual de Educação do Campo</a>
       </div>

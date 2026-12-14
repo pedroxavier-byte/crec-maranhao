@@ -506,6 +506,11 @@ html.contraste .marca-crecaf div { color: #044a1e !important; }
 .estr-caixa { display: flex; align-items: center; gap: 12px; background: var(--caixa-anotacao); border: 1.5px solid var(--linha-pauta); border-radius: 10px; padding: 12px 14px; }
 .estr-caixa strong { font-size: 15px; line-height: 1.25; color: var(--verde-mata); font-weight: 800; }
 .estr-larga { justify-content: center; }
+.estr-conselho { background: var(--palha); border: 1.5px solid #d9c9a0; border-radius: 10px; padding: 14px 18px; text-align: center; }
+.estr-conselho > strong { display: block; font-family: var(--fonte-marca); font-weight: 900; font-size: 17px; text-transform: uppercase; color: var(--verde-mata); margin-bottom: 10px; }
+.estr-membros { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.estr-membros > a, .estr-membros > span { background: #fff; border: 1.5px solid var(--linha-pauta); border-radius: 8px; padding: 6px 14px; font-size: 14px; font-weight: 800; color: var(--verde-mata); }
+.estr-membros > a:hover { background: #fff3cf; }
 .estr-lado { display: flex; align-items: center; justify-content: center; text-align: center; border: 2px solid var(--vermelho-urucum); border-radius: 10px; padding: 14px; min-height: 76px; font-family: var(--fonte-rotulo); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 15px; line-height: 1.2; color: var(--verde-mata); background: #fff; }
 a.estr-lado:hover { background: #fff3cf; }
 .estr-ponte { display: grid; grid-template-columns: 150px 1fr 190px; gap: 18px; }
@@ -528,7 +533,7 @@ a.estr-lado:hover { background: #fff3cf; }
   .estr-tres { grid-template-columns: 1fr; }
   .estr-tres::before { display: none; }
 }
-html.contraste .estr-topo, html.contraste .estr-caixa, html.contraste .estr-lado, html.contraste .estr-regional { background: #000 !important; color: #fff !important; border-color: #fff !important; }
+html.contraste .estr-topo, html.contraste .estr-conselho, html.contraste .estr-membros > *, html.contraste .estr-caixa, html.contraste .estr-lado, html.contraste .estr-regional { background: #000 !important; color: #fff !important; border-color: #fff !important; }
 html.contraste .header-nav a { background: #000 !important; border: 1px solid #ff0; }
 @media (max-width: 640px) {
   .header-inner { gap: 8px; padding: 8px 12px 4px; }
